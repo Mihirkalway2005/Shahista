@@ -1,0 +1,663 @@
+/* ---------------------------------------------------------
+   SECTION 03: THE JOURNEY (BEGIN -> BUILD -> EVOLVE -> LEAD)
+   --------------------------------------------------------- */
+.journey-section {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+/* ---------------------------------------------------------
+   1. Calm Editorial Opening Introduction (Section 04)
+   --------------------------------------------------------- */
+.journey-intro {
+  padding: clamp(5rem, 9vw, 8.5rem) var(--gutter-x) clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.journey-intro__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 1.5rem;
+  align-items: start;
+}
+
+.journey-intro__eyebrow-col {
+  grid-column: 1 / 4;
+  padding-top: 0.65rem;
+}
+
+.journey-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.journey-intro__content-col {
+  grid-column: 4 / 13;
+}
+
+.journey-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.044em;
+  color: var(--text-primary);
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.journey-supporting {
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.54;
+  letter-spacing: -0.018em;
+  color: var(--text-secondary);
+  max-width: 50ch;
+}
+
+/* Staggered Opening & Closing Reveal on Entry */
+@media (prefers-reduced-motion: no-preference) {
+  .journey-intro .journey-eyebrow,
+  .journey-intro .journey-heading,
+  .journey-intro .journey-supporting,
+  .journey-ending .journey-eyebrow,
+  .journey-ending .journey-ending__line {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 720ms var(--ease-out-expo),
+                transform 720ms var(--ease-out-expo);
+  }
+
+  .journey-intro.is-visible .journey-eyebrow,
+  .journey-ending.is-visible .journey-eyebrow {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0ms;
+  }
+
+  .journey-intro.is-visible .journey-heading,
+  .journey-ending.is-visible .journey-ending__line:nth-child(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 100ms;
+  }
+
+  .journey-intro.is-visible .journey-supporting,
+  .journey-ending.is-visible .journey-ending__line:nth-child(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 210ms;
+  }
+
+  .journey-ending.is-visible .journey-ending__line:nth-child(3) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 340ms;
+  }
+}
+
+/* ---------------------------------------------------------
+   2. Scroll-Driven Four-Stage Pinned Experience (Desktop/Tablet)
+   --------------------------------------------------------- */
+.journey-scroll-track {
+  position: relative;
+  height: 380vh;
+  width: 100%;
+}
+
+.journey-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(4.75rem, 8vh, 6.25rem) var(--gutter-x) clamp(2rem, 4vh, 3.25rem);
+}
+
+/* Top Bar & Minimal 4-Part Progress Indicator (Section 10) */
+.journey-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.journey-topbar__label {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.journey-indicator {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+.journey-indicator__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.25rem 0;
+  color: var(--text-muted);
+  transition: color 320ms var(--ease-out-expo);
+}
+
+.journey-indicator__step:hover {
+  color: var(--text-secondary);
+}
+
+.journey-indicator__step.is-active {
+  color: var(--text-primary);
+}
+
+.journey-indicator__num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.journey-indicator__line {
+  width: clamp(24px, 3.2vw, 44px);
+  height: 1px;
+  background-color: var(--border-hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+.journey-indicator__line-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--text-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------
+   3. Asymmetric Stage Composition
+   --------------------------------------------------------- */
+.journey-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.journey-stage__horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--border-faint) 0%,
+    var(--border-hairline) 48%,
+    var(--border-faint) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.journey-chapters-stack {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.journey-chapter {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  align-items: center;
+  pointer-events: none;
+}
+
+.journey-chapter.is-active {
+  pointer-events: auto;
+}
+
+/* LEFT SIDE: Story Identifier (Columns 1–7) */
+.journey-chapter__left {
+  grid-column: 1 / 7;
+  padding-right: 1rem;
+}
+
+.journey-chapter__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(0.85rem, 1.6vh, 1.35rem);
+  will-change: transform, opacity;
+}
+
+.journey-chapter__number {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+}
+
+.journey-chapter__divider {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.journey-chapter__subthought {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.journey-chapter__word-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.journey-chapter__word {
+  font-family: var(--font-sans);
+  font-size: clamp(3.75rem, 8.5vw, 8.65rem);
+  line-height: 0.92;
+  letter-spacing: -0.048em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  will-change: transform, opacity;
+}
+
+/* Progressive Typographic Presence Across the 4 Chapters */
+.journey-chapter--begin .journey-chapter__word {
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  color: var(--text-strong);
+}
+
+.journey-chapter--build .journey-chapter__word {
+  font-weight: 500;
+  letter-spacing: -0.046em;
+}
+
+.journey-chapter--evolve .journey-chapter__word {
+  font-weight: 500;
+  letter-spacing: -0.048em;
+}
+
+.journey-chapter--lead .journey-chapter__word {
+  font-weight: 600;
+  letter-spacing: -0.052em;
+}
+
+/* RIGHT SIDE: Story Content & Visual (Columns 7–13) */
+.journey-chapter__right {
+  grid-column: 7 / 13;
+  padding-left: clamp(0.75rem, 2vw, 2.5rem);
+  border-left: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.2vh, 1.75rem);
+}
+
+.journey-chapter__narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  will-change: transform, opacity;
+}
+
+.journey-chapter__theme {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.024em;
+  color: var(--text-primary);
+}
+
+.journey-chapter__copy {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96875rem, 1.15vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.64;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+.journey-chapter__concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  will-change: transform, opacity;
+}
+
+.journey-concept {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  padding: 0.34rem 0.7rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-tint);
+}
+
+/* Unboxed Editorial Shift & Principle Ledger */
+.journey-chapter__visual-wrap {
+  width: 100%;
+  max-width: 540px;
+  will-change: transform, opacity;
+}
+
+.journey-shift {
+  display: grid;
+  grid-template-columns: minmax(175px, 0.85fr) 1.15fr;
+  gap: 1.5rem;
+  padding-top: clamp(1.15rem, 2.2vh, 1.6rem);
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.journey-shift__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.journey-shift__col--principle {
+  padding-left: 1.35rem;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.journey-shift__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.journey-shift__flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.journey-shift__from {
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+.journey-shift__arrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.journey-shift__to {
+  font-family: var(--font-sans);
+  font-size: 0.96875rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.journey-shift__principle {
+  font-family: var(--font-sans);
+  font-size: 0.90625rem;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text-high);
+}
+
+/* ---------------------------------------------------------
+   4. Closing Statement (Section 13)
+   --------------------------------------------------------- */
+.journey-ending {
+  padding: clamp(5rem, 9vw, 8.5rem) var(--gutter-x) clamp(5.5rem, 10vw, 9.5rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.journey-ending__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 1.75rem;
+  align-items: start;
+}
+
+.journey-ending__meta-col {
+  grid-column: 1 / 4;
+  padding-top: 0.45rem;
+}
+
+.journey-ending__statement-col {
+  grid-column: 4 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.3vw, 1.1rem);
+}
+
+.journey-ending__line {
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 3.1vw, 3rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.034em;
+  color: var(--text-secondary);
+}
+
+.journey-ending__line--emphasis {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+/* ---------------------------------------------------------
+   5. Responsive Design: Short Laptops, Tablet & Mobile (Section 14)
+   --------------------------------------------------------- */
+
+/* Short Laptop Viewports (e.g. 1280x720 / 1440x780) */
+@media (max-height: 760px) and (min-width: 768px) {
+  .journey-sticky {
+    padding-top: 4.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .journey-chapter__word {
+    font-size: clamp(3.25rem, 7.2vw, 6.75rem);
+  }
+
+  .journey-chapter__right {
+    gap: 0.9rem;
+  }
+
+  .journey-visual {
+    height: 125px;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  .journey-intro__eyebrow-col,
+  .journey-intro__content-col {
+    grid-column: 1 / -1;
+  }
+
+  .journey-chapter__left {
+    grid-column: 1 / 6;
+  }
+
+  .journey-chapter__right {
+    grid-column: 6 / 13;
+    padding-left: 1.25rem;
+  }
+
+  .journey-chapter__word {
+    font-size: clamp(3rem, 7.5vw, 5.25rem);
+  }
+
+  .journey-ending__meta-col,
+  .journey-ending__statement-col {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile (< 768px): Natural Vertical Storytelling Layout (Unpinned) */
+@media (max-width: 767px) {
+  .journey-intro {
+    padding-block: 4rem 2rem;
+  }
+
+  .journey-scroll-track {
+    height: auto;
+  }
+
+  .journey-sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding-block: 1.5rem 3.5rem;
+  }
+
+  .journey-topbar {
+    margin-bottom: 2rem;
+  }
+
+  .journey-indicator {
+    display: none;
+  }
+
+  .journey-stage__horizon {
+    display: none;
+  }
+
+  .journey-chapters-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  .journey-chapter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.35rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border-hairline);
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .journey-chapter:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .journey-chapter__left {
+    padding-right: 0;
+  }
+
+  .journey-chapter__word {
+    font-size: clamp(2.85rem, 13.5vw, 4.25rem);
+  }
+
+  .journey-chapter__right {
+    padding-left: 0;
+    border-left: none;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .journey-chapter__meta,
+  .journey-chapter__word,
+  .journey-chapter__narrative,
+  .journey-chapter__concepts,
+  .journey-chapter__visual-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .journey-shift {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .journey-shift__col--principle {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-faint);
+  }
+}
+
+/* ---------------------------------------------------------
+   6. Accessibility: Reduced Motion Support (Section 15)
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .journey-scroll-track {
+    height: auto !important;
+  }
+
+  .journey-sticky {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .journey-chapters-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4rem !important;
+    padding-block: 2rem !important;
+  }
+
+  .journey-chapter,
+  .journey-chapter__meta,
+  .journey-chapter__word,
+  .journey-chapter__narrative,
+  .journey-chapter__concepts,
+  .journey-chapter__visual-wrap {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}

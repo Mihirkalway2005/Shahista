@@ -1,0 +1,392 @@
+/* ---------------------------------------------------------
+   SECTION 06: LET'S CONNECT + EDITORIAL FOOTER
+   Aligned to the 12-column / 6-column architectural grid,
+   using semantic light/dark tokens throughout.
+   --------------------------------------------------------- */
+.connect-section {
+  position: relative;
+  z-index: 2;
+  scroll-margin-top: 5rem;
+  padding-block: clamp(6rem, 11vw, 10.5rem) clamp(4.5rem, 8vw, 7.5rem);
+  padding-inline: var(--gutter-x);
+  border-block-start: 1px solid var(--border-hairline);
+}
+
+.connect-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
+   1. Oversized Closing Display Heading
+   --------------------------------------------------------- */
+.connect-header {
+  margin-block-end: clamp(3.5rem, 7vw, 6.25rem);
+}
+
+.connect-header__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 1.25rem;
+  align-items: start;
+}
+
+.connect-header__label-col {
+  grid-column: 1 / 4;
+  padding-block-start: clamp(0.4rem, 1vw, 0.95rem);
+}
+
+.connect-header__heading-col {
+  grid-column: 4 / 13;
+}
+
+.connect-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(3.25rem, 1.8rem + 5.8vw, 7.75rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.048em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------
+   2. Editorial Contact Ledger (12-Column Hairline Rows)
+   --------------------------------------------------------- */
+.connect-ledger {
+  border-block-start: 1px solid var(--border-hairline);
+}
+
+.connect-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 0.65rem;
+  align-items: baseline;
+  padding-block: clamp(1.4rem, 2.6vw, 2.25rem);
+  border-block-end: 1px solid var(--border-subtle);
+  transition: border-color 360ms var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .connect-row:hover {
+    border-block-end-color: var(--border-hover);
+  }
+}
+
+.connect-row__label {
+  grid-column: 1 / 4;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+.connect-row__value {
+  grid-column: 4 / 13;
+  min-inline-size: 0;
+}
+
+.connect-row__value--stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.connect-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  max-inline-size: 100%;
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 0.9rem + 0.85vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--text-strong);
+  transition: color 300ms var(--ease-out-expo);
+}
+
+.connect-link--numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.connect-link__text {
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-block-end: 2px;
+  transition: background-size 420ms var(--ease-out-expo);
+}
+
+.connect-link__arrow {
+  flex-shrink: 0;
+  font-size: 0.78em;
+  color: var(--text-muted);
+  transition: transform 360ms var(--ease-out-expo),
+              color 300ms var(--ease-out-expo);
+}
+
+.connect-link:hover,
+.connect-link:focus-visible {
+  color: var(--text-primary);
+}
+
+.connect-link:hover .connect-link__text,
+.connect-link:focus-visible .connect-link__text {
+  background-size: 100% 1px;
+}
+
+.connect-link:hover .connect-link__arrow,
+.connect-link:focus-visible .connect-link__arrow {
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connect-link:hover .connect-link__arrow,
+  .connect-link:focus-visible .connect-link__arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* ---------------------------------------------------------
+   3. Minimalist Editorial Footer
+   --------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding-inline: var(--gutter-x);
+  padding-block: clamp(2.25rem, 4vw, 3.25rem) clamp(2rem, 3.5vw, 2.75rem);
+  border-block-start: 1px solid var(--border-hairline);
+}
+
+.site-footer__main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 1.5rem;
+  align-items: center;
+  padding-block-end: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.site-footer__brand-col {
+  grid-column: 1 / 4;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  color: var(--text-primary);
+  transition: opacity 240ms ease;
+}
+
+.site-footer__brand:hover {
+  opacity: 0.74;
+}
+
+.site-footer__monogram {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.site-footer__name {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--text-secondary);
+}
+
+.site-footer__nav {
+  grid-column: 4 / 10;
+}
+
+.site-footer__nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem clamp(1.1rem, 1.9vw, 1.85rem);
+}
+
+.site-footer__nav-link {
+  display: inline-block;
+  padding-block: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  transition: color 240ms var(--ease-out-expo);
+}
+
+.site-footer__nav-link:hover,
+.site-footer__nav-link:focus-visible {
+  color: var(--text-primary);
+}
+
+.site-footer__top-col {
+  grid-column: 10 / 13;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site-footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  transition: color 260ms var(--ease-out-expo);
+}
+
+.site-footer__top-link:hover,
+.site-footer__top-link:focus-visible {
+  color: var(--text-primary);
+}
+
+.site-footer__top-arrow {
+  display: inline-block;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer__top-link:hover .site-footer__top-arrow,
+  .site-footer__top-link:focus-visible .site-footer__top-arrow {
+    transform: translateY(-3px);
+  }
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  padding-block-start: clamp(1.25rem, 2.2vw, 1.65rem);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.site-footer__copyright,
+.site-footer__note {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
+   4. Scroll-Entry Reveal Choreography
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-connect-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 720ms var(--ease-out-expo),
+                transform 720ms var(--ease-out-expo);
+  }
+
+  [data-connect-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------
+   5. Responsive Breakpoints (Tablet & Mobile)
+   --------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .connect-header__label-col,
+  .connect-header__heading-col {
+    grid-column: 1 / -1;
+    padding-block-start: 0;
+  }
+
+  .site-footer__brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__nav {
+    grid-column: 1 / 9;
+  }
+
+  .site-footer__top-col {
+    grid-column: 9 / 13;
+  }
+}
+
+@media (max-width: 767px) {
+  .connect-section {
+    padding-block: 4.5rem 3.5rem;
+  }
+
+  .connect-header {
+    margin-block-end: 2.75rem;
+  }
+
+  .connect-row {
+    grid-template-columns: 1fr;
+    row-gap: 0.45rem;
+    padding-block: 1.35rem;
+  }
+
+  .connect-row__label,
+  .connect-row__value {
+    grid-column: 1 / -1;
+  }
+
+  .connect-link {
+    padding-block: 0.25rem;
+  }
+
+  .connect-row__value--stack {
+    gap: 0.35rem;
+  }
+
+  .site-footer__main {
+    grid-template-columns: 1fr;
+    row-gap: 1.35rem;
+    padding-block-end: 1.75rem;
+  }
+
+  .site-footer__nav,
+  .site-footer__top-col {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__top-col {
+    justify-content: flex-start;
+  }
+
+  .site-footer__nav-list {
+    gap: 0.45rem 1.15rem;
+  }
+
+  .site-footer__nav-link,
+  .site-footer__top-link {
+    padding-block: 0.35rem;
+  }
+
+  .site-footer__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+}

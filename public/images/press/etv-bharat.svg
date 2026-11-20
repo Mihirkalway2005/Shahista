@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="ETV Bharat — Press clipping placeholder">
+  <defs>
+    <linearGradient id="etvTone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191816" />
+      <stop offset="55%" stop-color="#141312" />
+      <stop offset="100%" stop-color="#0F0E0E" />
+    </linearGradient>
+    <radialGradient id="etvLight" cx="42%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#F5F0E8" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0F0E0E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#etvTone)" />
+  <rect width="800" height="1000" fill="url(#etvLight)" />
+  <rect x="44" y="44" width="712" height="912" fill="none" stroke="#F5F3EF" stroke-opacity="0.08" stroke-width="1" />
+
+  <text x="400" y="486" text-anchor="middle" fill="#F5F3EF" fill-opacity="0.38" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'DM Sans', sans-serif" font-size="22" font-weight="400" letter-spacing="-0.3">ETV Bharat</text>
+  <text x="400" y="520" text-anchor="middle" fill="#F5F3EF" fill-opacity="0.22" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'DM Sans', sans-serif" font-size="14" font-weight="400" letter-spacing="0.2">Press clipping forthcoming</text>
+</svg>

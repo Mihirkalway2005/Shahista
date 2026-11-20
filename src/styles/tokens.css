@@ -1,0 +1,321 @@
+:root {
+  /* Raw Dark Theme Palette (Obsidian Reference) */
+  --bg-canvas-dark: #0B0B0E;
+  --bg-surface-dark: #121216;
+  --bg-media-dark: #141312;
+  --bg-media-hover-dark: #171615;
+  --bg-pill-dark: rgba(22, 22, 26, 0.82);
+  --bg-sheet-dark: rgba(14, 14, 18, 0.95);
+
+  --text-primary-dark: #FFFFFF;
+  --text-strong-dark: rgba(255, 255, 255, 0.92);
+  --text-high-dark: rgba(255, 255, 255, 0.88);
+  --text-secondary-dark: rgba(255, 255, 255, 0.78);
+  --text-subtle-dark: rgba(255, 255, 255, 0.72);
+  --text-nav-dark: rgba(255, 255, 255, 0.66);
+  --text-muted-dark: rgba(255, 255, 255, 0.44);
+  --text-unlit-dark: rgba(255, 255, 255, 0.28);
+
+  --grid-line-dark: rgba(255, 255, 255, 0.055);
+  --border-faint-dark: rgba(255, 255, 255, 0.06);
+  --border-subtle-dark: rgba(255, 255, 255, 0.09);
+  --border-hairline-dark: rgba(255, 255, 255, 0.14);
+  --border-hover-dark: rgba(255, 255, 255, 0.24);
+  --border-strong-dark: rgba(255, 255, 255, 0.42);
+  --border-button-dark: rgba(255, 255, 255, 0.48);
+
+  --surface-tint-dark: rgba(255, 255, 255, 0.02);
+  --surface-tint-hover-dark: rgba(255, 255, 255, 0.06);
+  --pill-cta-bg-dark: #E4E4E7;
+  --pill-cta-hover-dark: #FFFFFF;
+  --pill-cta-text-dark: #0B0B0E;
+  --pill-shadow-dark: rgba(0, 0, 0, 0.45);
+  --hero-shadow-primary-dark: rgba(0, 0, 0, 0.65);
+  --hero-shadow-soft-dark: rgba(0, 0, 0, 0.45);
+
+  --wheel-orbit-outer-dark: rgba(255, 255, 255, 0.045);
+  --wheel-orbit-inner-dark: rgba(255, 255, 255, 0.08);
+  --wheel-track-dark: rgba(255, 255, 255, 0.24);
+  --wheel-tick-dark: rgba(255, 255, 255, 0.12);
+  --wheel-tick-major-dark: rgba(255, 255, 255, 0.26);
+  --wheel-connector-dark: rgba(255, 255, 255, 0.36);
+  --wheel-reticle-dark: rgba(255, 255, 255, 0.18);
+  --wheel-node-idle-dark: rgba(255, 255, 255, 0.36);
+  --wheel-pulse-active-dark: rgba(255, 255, 255, 0.48);
+
+  --scrollbar-track-dark: #141418;
+  --scrollbar-thumb-dark: #52525B;
+
+  /* Raw Light Theme Palette (Pure Monochrome Gallery White, Silver & Obsidian Ink) */
+  --bg-canvas-light: #F8F8FA;
+  --bg-surface-light: #EFEFF3;
+  --bg-media-light: #ECECF0;
+  --bg-media-hover-light: #E4E4EA;
+  --bg-pill-light: rgba(248, 248, 250, 0.84);
+  --bg-sheet-light: rgba(248, 248, 250, 0.96);
+
+  --text-primary-light: #0B0B0E;
+  --text-strong-light: rgba(11, 11, 14, 0.92);
+  --text-high-light: rgba(11, 11, 14, 0.86);
+  --text-secondary-light: rgba(11, 11, 14, 0.70);
+  --text-subtle-light: rgba(11, 11, 14, 0.64);
+  --text-nav-light: rgba(11, 11, 14, 0.62);
+  --text-muted-light: rgba(11, 11, 14, 0.48);
+  --text-unlit-light: rgba(11, 11, 14, 0.22);
+
+  --grid-line-light: rgba(11, 11, 14, 0.055);
+  --border-faint-light: rgba(11, 11, 14, 0.07);
+  --border-subtle-light: rgba(11, 11, 14, 0.10);
+  --border-hairline-light: rgba(11, 11, 14, 0.14);
+  --border-hover-light: rgba(11, 11, 14, 0.28);
+  --border-strong-light: rgba(11, 11, 14, 0.46);
+  --border-button-light: rgba(11, 11, 14, 0.36);
+
+  --surface-tint-light: rgba(11, 11, 14, 0.025);
+  --surface-tint-hover-light: rgba(11, 11, 14, 0.065);
+  --pill-cta-bg-light: #0B0B0E;
+  --pill-cta-hover-light: #232329;
+  --pill-cta-text-light: #F8F8FA;
+  --pill-shadow-light: rgba(11, 11, 14, 0.11);
+  --hero-shadow-primary-light: rgba(248, 248, 250, 0.92);
+  --hero-shadow-soft-light: rgba(248, 248, 250, 0.72);
+
+  --wheel-orbit-outer-light: rgba(11, 11, 14, 0.065);
+  --wheel-orbit-inner-light: rgba(11, 11, 14, 0.11);
+  --wheel-track-light: rgba(11, 11, 14, 0.26);
+  --wheel-tick-light: rgba(11, 11, 14, 0.15);
+  --wheel-tick-major-light: rgba(11, 11, 14, 0.32);
+  --wheel-connector-light: rgba(11, 11, 14, 0.40);
+  --wheel-reticle-light: rgba(11, 11, 14, 0.22);
+  --wheel-node-idle-light: rgba(11, 11, 14, 0.40);
+  --wheel-pulse-active-light: rgba(11, 11, 14, 0.50);
+
+  --scrollbar-track-light: #ECECF0;
+  --scrollbar-thumb-light: #71717A;
+
+  /* Fallback Defaults (Light) for Browsers Without light-dark() */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-media: var(--bg-media-light);
+  --bg-media-hover: var(--bg-media-hover-light);
+  --bg-pill: var(--bg-pill-light);
+  --bg-sheet: var(--bg-sheet-light);
+
+  --text-primary: var(--text-primary-light);
+  --text-strong: var(--text-strong-light);
+  --text-high: var(--text-high-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-subtle: var(--text-subtle-light);
+  --text-nav: var(--text-nav-light);
+  --text-muted: var(--text-muted-light);
+  --text-unlit: var(--text-unlit-light);
+
+  --grid-line: var(--grid-line-light);
+  --border-faint: var(--border-faint-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-hairline: var(--border-hairline-light);
+  --border-hover: var(--border-hover-light);
+  --border-strong: var(--border-strong-light);
+  --border-button: var(--border-button-light);
+
+  --surface-tint: var(--surface-tint-light);
+  --surface-tint-hover: var(--surface-tint-hover-light);
+  --pill-cta-bg: var(--pill-cta-bg-light);
+  --pill-cta-hover: var(--pill-cta-hover-light);
+  --pill-cta-text: var(--pill-cta-text-light);
+  --pill-shadow: var(--pill-shadow-light);
+  --hero-shadow-primary: var(--hero-shadow-primary-light);
+  --hero-shadow-soft: var(--hero-shadow-soft-light);
+
+  --wheel-orbit-outer: var(--wheel-orbit-outer-light);
+  --wheel-orbit-inner: var(--wheel-orbit-inner-light);
+  --wheel-track: var(--wheel-track-light);
+  --wheel-tick: var(--wheel-tick-light);
+  --wheel-tick-major: var(--wheel-tick-major-light);
+  --wheel-connector: var(--wheel-connector-light);
+  --wheel-reticle: var(--wheel-reticle-light);
+  --wheel-node-idle: var(--wheel-node-idle-light);
+  --wheel-pulse-active: var(--wheel-pulse-active-light);
+
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  /* Automatically adapt native UI to system preference unless pinned via <meta> */
+  color-scheme: light dark;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  /* Loader Tokens (Screenshots 1-5) */
+  --loader-bg: #FFFFFF;
+  --loader-track: #DCDCDC;
+  --loader-fill: #000000;
+
+  /* Typography (Clean Neo-Grotesque System) */
+  --font-sans: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --gutter-x: clamp(1.25rem, 2.2vw, 2.5rem);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Reflect explicit <meta name="color-scheme"> override in CSS */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Fallback for browsers without light-dark() support */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-media: var(--bg-media-dark);
+    --bg-media-hover: var(--bg-media-hover-dark);
+    --bg-pill: var(--bg-pill-dark);
+    --bg-sheet: var(--bg-sheet-dark);
+
+    --text-primary: var(--text-primary-dark);
+    --text-strong: var(--text-strong-dark);
+    --text-high: var(--text-high-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-subtle: var(--text-subtle-dark);
+    --text-nav: var(--text-nav-dark);
+    --text-muted: var(--text-muted-dark);
+    --text-unlit: var(--text-unlit-dark);
+
+    --grid-line: var(--grid-line-dark);
+    --border-faint: var(--border-faint-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --border-hover: var(--border-hover-dark);
+    --border-strong: var(--border-strong-dark);
+    --border-button: var(--border-button-dark);
+
+    --surface-tint: var(--surface-tint-dark);
+    --surface-tint-hover: var(--surface-tint-hover-dark);
+    --pill-cta-bg: var(--pill-cta-bg-dark);
+    --pill-cta-hover: var(--pill-cta-hover-dark);
+    --pill-cta-text: var(--pill-cta-text-dark);
+    --pill-shadow: var(--pill-shadow-dark);
+    --hero-shadow-primary: var(--hero-shadow-primary-dark);
+    --hero-shadow-soft: var(--hero-shadow-soft-dark);
+
+    --wheel-orbit-outer: var(--wheel-orbit-outer-dark);
+    --wheel-orbit-inner: var(--wheel-orbit-inner-dark);
+    --wheel-track: var(--wheel-track-dark);
+    --wheel-tick: var(--wheel-tick-dark);
+    --wheel-tick-major: var(--wheel-tick-major-dark);
+    --wheel-connector: var(--wheel-connector-dark);
+    --wheel-reticle: var(--wheel-reticle-dark);
+    --wheel-node-idle: var(--wheel-node-idle-dark);
+    --wheel-pulse-active: var(--wheel-pulse-active-dark);
+
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --bg-canvas: var(--bg-canvas-dark);
+  --bg-surface: var(--bg-surface-dark);
+  --bg-media: var(--bg-media-dark);
+  --bg-media-hover: var(--bg-media-hover-dark);
+  --bg-pill: var(--bg-pill-dark);
+  --bg-sheet: var(--bg-sheet-dark);
+
+  --text-primary: var(--text-primary-dark);
+  --text-strong: var(--text-strong-dark);
+  --text-high: var(--text-high-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-subtle: var(--text-subtle-dark);
+  --text-nav: var(--text-nav-dark);
+  --text-muted: var(--text-muted-dark);
+  --text-unlit: var(--text-unlit-dark);
+
+  --grid-line: var(--grid-line-dark);
+  --border-faint: var(--border-faint-dark);
+  --border-subtle: var(--border-subtle-dark);
+  --border-hairline: var(--border-hairline-dark);
+  --border-hover: var(--border-hover-dark);
+  --border-strong: var(--border-strong-dark);
+  --border-button: var(--border-button-dark);
+
+  --surface-tint: var(--surface-tint-dark);
+  --surface-tint-hover: var(--surface-tint-hover-dark);
+  --pill-cta-bg: var(--pill-cta-bg-dark);
+  --pill-cta-hover: var(--pill-cta-hover-dark);
+  --pill-cta-text: var(--pill-cta-text-dark);
+  --pill-shadow: var(--pill-shadow-dark);
+  --hero-shadow-primary: var(--hero-shadow-primary-dark);
+  --hero-shadow-soft: var(--hero-shadow-soft-dark);
+
+  --wheel-orbit-outer: var(--wheel-orbit-outer-dark);
+  --wheel-orbit-inner: var(--wheel-orbit-inner-dark);
+  --wheel-track: var(--wheel-track-dark);
+  --wheel-tick: var(--wheel-tick-dark);
+  --wheel-tick-major: var(--wheel-tick-major-dark);
+  --wheel-connector: var(--wheel-connector-dark);
+  --wheel-reticle: var(--wheel-reticle-dark);
+  --wheel-node-idle: var(--wheel-node-idle-dark);
+  --wheel-pulse-active: var(--wheel-pulse-active-dark);
+
+  --scrollbar-track: var(--scrollbar-track-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
+}
+
+/* Modern light-dark() resolution (automatically tracks computed color-scheme) */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-media: light-dark(var(--bg-media-light), var(--bg-media-dark));
+    --bg-media-hover: light-dark(var(--bg-media-hover-light), var(--bg-media-hover-dark));
+    --bg-pill: light-dark(var(--bg-pill-light), var(--bg-pill-dark));
+    --bg-sheet: light-dark(var(--bg-sheet-light), var(--bg-sheet-dark));
+
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-strong: light-dark(var(--text-strong-light), var(--text-strong-dark));
+    --text-high: light-dark(var(--text-high-light), var(--text-high-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-subtle: light-dark(var(--text-subtle-light), var(--text-subtle-dark));
+    --text-nav: light-dark(var(--text-nav-light), var(--text-nav-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --text-unlit: light-dark(var(--text-unlit-light), var(--text-unlit-dark));
+
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+    --border-faint: light-dark(var(--border-faint-light), var(--border-faint-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+    --border-hover: light-dark(var(--border-hover-light), var(--border-hover-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --border-button: light-dark(var(--border-button-light), var(--border-button-dark));
+
+    --surface-tint: light-dark(var(--surface-tint-light), var(--surface-tint-dark));
+    --surface-tint-hover: light-dark(var(--surface-tint-hover-light), var(--surface-tint-hover-dark));
+    --pill-cta-bg: light-dark(var(--pill-cta-bg-light), var(--pill-cta-bg-dark));
+    --pill-cta-hover: light-dark(var(--pill-cta-hover-light), var(--pill-cta-hover-dark));
+    --pill-cta-text: light-dark(var(--pill-cta-text-light), var(--pill-cta-text-dark));
+    --pill-shadow: light-dark(var(--pill-shadow-light), var(--pill-shadow-dark));
+    --hero-shadow-primary: light-dark(var(--hero-shadow-primary-light), var(--hero-shadow-primary-dark));
+    --hero-shadow-soft: light-dark(var(--hero-shadow-soft-light), var(--hero-shadow-soft-dark));
+
+    --wheel-orbit-outer: light-dark(var(--wheel-orbit-outer-light), var(--wheel-orbit-outer-dark));
+    --wheel-orbit-inner: light-dark(var(--wheel-orbit-inner-light), var(--wheel-orbit-inner-dark));
+    --wheel-track: light-dark(var(--wheel-track-light), var(--wheel-track-dark));
+    --wheel-tick: light-dark(var(--wheel-tick-light), var(--wheel-tick-dark));
+    --wheel-tick-major: light-dark(var(--wheel-tick-major-light), var(--wheel-tick-major-dark));
+    --wheel-connector: light-dark(var(--wheel-connector-light), var(--wheel-connector-dark));
+    --wheel-reticle: light-dark(var(--wheel-reticle-light), var(--wheel-reticle-dark));
+    --wheel-node-idle: light-dark(var(--wheel-node-idle-light), var(--wheel-node-idle-dark));
+    --wheel-pulse-active: light-dark(var(--wheel-pulse-active-light), var(--wheel-pulse-active-dark));
+
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}

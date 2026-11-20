@@ -1,0 +1,673 @@
+/* ---------------------------------------------------------
+   SECTION 02: BUSINESS & STRATEGY (ROTATING WHEEL EXPERIENCE)
+   --------------------------------------------------------- */
+.bs-section {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+/* ---------------------------------------------------------
+   1. Editorial Section Introduction
+   --------------------------------------------------------- */
+.bs-intro {
+  padding: clamp(5rem, 9vw, 8.5rem) var(--gutter-x) clamp(2.5rem, 5vw, 4rem);
+}
+
+.bs-intro__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 1.5rem;
+  align-items: start;
+}
+
+.bs-intro__eyebrow-col {
+  grid-column: 1 / 4;
+  padding-top: 0.55rem;
+}
+
+.bs-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bs-intro__content-col {
+  grid-column: 4 / 13;
+}
+
+.bs-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 4.5vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  max-width: 20ch;
+  margin-bottom: clamp(1.35rem, 2.5vw, 2.1rem);
+}
+
+.bs-subheadline {
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: -0.018em;
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+/* ---------------------------------------------------------
+   2. Scroll-Driven Sticky Viewport & Track (6 Stages)
+   --------------------------------------------------------- */
+.bs-wheel-scroll-track {
+  position: relative;
+  height: 540vh;
+  width: 100%;
+}
+
+.bs-wheel-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3vh, 2.5rem) var(--gutter-x);
+}
+
+/* Subtle Top Context Bar Inside Sticky Viewport */
+.bs-sticky-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.bs-sticky-topbar__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bs-sticky-topbar__counter {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
+   3. Main Stage: Left Cropped Circular Wheel + Right Active Content
+   --------------------------------------------------------- */
+.bs-wheel-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* LEFT: Oversized Circular Wheel (Center off-canvas to the left) */
+.bs-wheel-container {
+  position: absolute;
+  top: 50%;
+  left: -600px;
+  width: 1040px;
+  height: 1040px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bs-wheel__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.bs-wheel__orbit-outer {
+  fill: none;
+  stroke: var(--wheel-orbit-outer);
+  stroke-width: 1;
+}
+
+.bs-wheel__orbit-inner {
+  fill: none;
+  stroke: var(--wheel-orbit-inner);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+
+.bs-wheel__track {
+  fill: none;
+  stroke: var(--wheel-track);
+  stroke-width: 1.35;
+}
+
+.bs-wheel__tick {
+  stroke: var(--wheel-tick);
+  stroke-width: 1;
+}
+
+.bs-wheel__tick--major {
+  stroke: var(--wheel-tick-major);
+  stroke-width: 1.25;
+}
+
+.bs-wheel__focal-connector {
+  stroke: var(--wheel-connector);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.bs-wheel__focal-reticle {
+  fill: none;
+  stroke: var(--wheel-reticle);
+  stroke-width: 1;
+}
+
+.bs-wheel__rotor {
+  transform-origin: 0px 0px;
+  will-change: transform;
+}
+
+/* 6 Capability Nodes on the Circumference */
+.bs-wheel__node {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.bs-wheel__node-Pulse {
+  fill: var(--surface-tint);
+  stroke: var(--border-hairline);
+  stroke-width: 1;
+  transform: scale(0.65);
+  opacity: 0;
+  transition: transform 420ms var(--ease-out-expo),
+              opacity 420ms var(--ease-out-expo),
+              stroke 420ms var(--ease-out-expo);
+}
+
+.bs-wheel__node-dot {
+  fill: var(--wheel-node-idle);
+  stroke: var(--bg-canvas);
+  stroke-width: 2;
+  transition: fill 380ms var(--ease-out-expo),
+              stroke 280ms ease,
+              transform 380ms var(--ease-out-expo);
+}
+
+.bs-wheel__node-counter-rot {
+  transform-origin: 0px 0px;
+  will-change: transform;
+}
+
+.bs-wheel__node-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  fill: var(--wheel-node-idle);
+  transition: fill 380ms var(--ease-out-expo),
+              font-size 380ms var(--ease-out-expo);
+}
+
+/* Active Node State at the 3 o'clock Focal Position */
+.bs-wheel__node.is-active .bs-wheel__node-Pulse {
+  opacity: 1;
+  transform: scale(1);
+  stroke: var(--wheel-pulse-active);
+}
+
+.bs-wheel__node.is-active .bs-wheel__node-dot {
+  fill: var(--text-primary);
+  transform: scale(1.38);
+}
+
+.bs-wheel__node.is-active .bs-wheel__node-num {
+  fill: var(--text-primary);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   4. RIGHT: Active Capability Content Stage
+   --------------------------------------------------------- */
+.bs-content-stage {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin-left: clamp(370px, 33vw, 510px);
+  max-width: 720px;
+}
+
+.bs-panels-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.bs-panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(22px);
+  transition: opacity 520ms var(--ease-out-expo),
+              transform 560ms var(--ease-out-expo),
+              visibility 520ms var(--ease-out-expo);
+}
+
+.bs-panel.is-past {
+  transform: translateY(-22px);
+}
+
+.bs-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.bs-panel__meta {
+  margin-bottom: 0.85rem;
+}
+
+.bs-panel__index {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.bs-panel__title {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.8vw, 3.65rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: clamp(1rem, 1.8vw, 1.5rem);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 480ms var(--ease-out-expo) 40ms,
+              transform 520ms var(--ease-out-expo) 40ms;
+}
+
+.bs-panel.is-active .bs-panel__title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bs-panel__statement {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.55vw, 1.4375rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  max-width: 46ch;
+  margin-bottom: clamp(1.15rem, 2vw, 1.65rem);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 480ms var(--ease-out-expo) 100ms,
+              transform 520ms var(--ease-out-expo) 100ms;
+}
+
+.bs-panel.is-active .bs-panel__statement {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bs-panel__narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin-bottom: clamp(1.65rem, 2.8vw, 2.35rem);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms var(--ease-out-expo) 160ms,
+              transform 540ms var(--ease-out-expo) 160ms;
+}
+
+.bs-panel.is-active .bs-panel__narrative {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bs-panel__paragraph {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96875rem, 1.1vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.66;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  max-width: 54ch;
+}
+
+.bs-panel__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.65rem;
+  max-width: 56ch;
+}
+
+.bs-panel__keyword {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  padding: 0.38rem 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-tint);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 420ms var(--ease-out-expo),
+              transform 420ms var(--ease-out-expo),
+              border-color 240ms ease;
+  transition-delay: calc(var(--kw-idx, 0) * 40ms + 210ms);
+}
+
+.bs-panel.is-active .bs-panel__keyword {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------
+   5. Bottom-Right Scroll & Progress Indicator (Section 08)
+   --------------------------------------------------------- */
+.bs-scroll-hud {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 2rem;
+}
+
+.bs-scroll-hud__prompt,
+.bs-scroll-hud__progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: opacity 380ms var(--ease-out-expo),
+              transform 380ms var(--ease-out-expo);
+}
+
+.bs-scroll-hud__progress {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.bs-scroll-hud[data-hud-state="progress"] .bs-scroll-hud__prompt {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+}
+
+.bs-scroll-hud[data-hud-state="progress"] .bs-scroll-hud__progress {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.bs-progress__num {
+  color: var(--text-primary);
+}
+
+.bs-progress__bar-track {
+  width: 64px;
+  height: 1px;
+  background: var(--border-hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+.bs-progress__bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--text-primary);
+  transform-origin: left center;
+  transform: scaleX(0.166);
+  will-change: transform;
+}
+
+.bs-progress__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.35rem;
+}
+
+.bs-progress__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--border-hover);
+  transition: background-color 280ms ease,
+              transform 280ms ease;
+}
+
+.bs-progress__dot.is-active {
+  background-color: var(--text-primary);
+  transform: scale(1.3);
+}
+
+/* ---------------------------------------------------------
+   6. Section Ending & Transition Into Next Section (Section 09)
+   --------------------------------------------------------- */
+.bs-ending {
+  padding: clamp(4.5rem, 8vw, 7.5rem) var(--gutter-x) clamp(5.5rem, 10vw, 9rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bs-ending__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 2.5rem;
+  align-items: end;
+}
+
+.bs-ending__thought-col {
+  grid-column: 1 / 8;
+}
+
+.bs-ending__headline {
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+}
+
+.bs-ending__subcopy {
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.016em;
+  color: var(--text-secondary);
+  max-width: 44ch;
+}
+
+.bs-ending__cta-col {
+  grid-column: 8 / 13;
+}
+
+.bs-ending__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1.35rem, 2vw, 1.75rem);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-tint);
+  transition: border-color 320ms var(--ease-out-expo),
+              background-color 320ms var(--ease-out-expo);
+}
+
+.bs-ending__cta:hover,
+.bs-ending__cta:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--surface-tint-hover);
+}
+
+.bs-ending__cta-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bs-ending__cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bs-ending__cta-label {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.25vw, 1.1875rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.bs-ending__cta-arrow {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.bs-ending__cta:hover .bs-ending__cta-arrow,
+.bs-ending__cta:focus-visible .bs-ending__cta-arrow {
+  transform: translateX(6px);
+}
+
+/* ---------------------------------------------------------
+   7. Responsive Adaptation (Tablet & Mobile — Section 10)
+   --------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .bs-wheel-container {
+    left: -580px;
+    width: 900px;
+    height: 900px;
+  }
+
+  .bs-content-stage {
+    margin-left: 300px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .bs-intro__eyebrow-col,
+  .bs-intro__content-col {
+    grid-column: 1 / -1;
+  }
+
+  .bs-wheel-container {
+    left: -510px;
+    width: 760px;
+    height: 760px;
+  }
+
+  .bs-content-stage {
+    margin-left: 225px;
+  }
+
+  .bs-ending__thought-col,
+  .bs-ending__cta-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .bs-wheel-scroll-track {
+    height: 480vh;
+  }
+
+  .bs-wheel-sticky {
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  /* Mobile-Adapted Cropped Wheel on Left Edge */
+  .bs-wheel-container {
+    left: -385px;
+    width: 500px;
+    height: 500px;
+  }
+
+  .bs-wheel__focal-connector {
+    display: none;
+  }
+
+  .bs-content-stage {
+    margin-left: 102px;
+    padding-right: 0.25rem;
+  }
+
+  .bs-panel__title {
+    font-size: clamp(1.45rem, 6.2vw, 2rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .bs-panel__statement {
+    font-size: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .bs-panel__narrative {
+    margin-bottom: 1.15rem;
+    gap: 0.65rem;
+  }
+
+  .bs-panel__paragraph {
+    font-size: 0.875rem;
+    line-height: 1.56;
+  }
+
+  .bs-panel__keywords {
+    gap: 0.35rem 0.45rem;
+  }
+
+  .bs-panel__keyword {
+    font-size: 0.65rem;
+    padding: 0.28rem 0.55rem;
+  }
+}

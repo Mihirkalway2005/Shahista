@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch { }
+  </script>
+  <title>Shahista Fatima, Business &amp; Strategy</title>
+  <meta name="description"
+    content="I build businesses, relationships and experiences that move people forward. Working at the intersection of business development, sales, strategy, entrepreneurship and experiences.">
+
+  <!-- Resource Hints for Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/header.css">
+  <link rel="stylesheet" href="/src/styles/hero.css">
+  <link rel="stylesheet" href="/src/styles/business-strategy.css">
+  <link rel="stylesheet" href="/src/styles/journey.css">
+  <link rel="stylesheet" href="/src/styles/ventures.css">
+  <link rel="stylesheet" href="/src/styles/impact.css">
+  <link rel="stylesheet" href="/src/styles/connect.css">
+  <link rel="stylesheet" href="/src/styles/animations.css">
+</head>
+
+<body class="is-loading">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Initials Fill Preloader ('Sf' — Matching Screenshots 1–5) -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__monogram-wrap">
+      <span class="preloader__base">Sf</span>
+      <span id="preloader-fill" class="preloader__fill" style="--loader-inset-top: 100%;">Sf</span>
+    </div>
+  </div>
+
+  <!-- Subtle 6-Column Architectural Vertical Grid Lines (Matching Screenshots 6–10) -->
+  <div class="page-grid-lines" aria-hidden="true">
+    <div class="page-grid-lines__col"></div>
+    <div class="page-grid-lines__col"></div>
+    <div class="page-grid-lines__col"></div>
+    <div class="page-grid-lines__col"></div>
+    <div class="page-grid-lines__col"></div>
+    <div class="page-grid-lines__col"></div>
+  </div>
+
+  <div id="app-root">
+    <!-- Top Hero Header (Screenshot 10) -->
+    <header class="site-header hero-fade" style="--fade-delay: 120;" id="top-site-header">
+      <div class="site-header__inner">
+        <a class="site-header__monogram" href="#top" aria-label="Shahista Fatima home">
+          Sf
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="#business-strategy">Work</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="#journey">Approach</a>
+            </li>
+            <li class="site-nav__item">
+              <button type="button" class="theme-toggle" data-theme-toggle title="Toggle light and dark theme">
+                <span class="theme-toggle__option theme-toggle__option--to-light">
+                  <svg class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4.25" />
+                    <line x1="12" y1="2.5" x2="12" y2="5" />
+                    <line x1="12" y1="19" x2="12" y2="21.5" />
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+                    <line x1="2.5" y1="12" x2="5" y2="12" />
+                    <line x1="19" y1="12" x2="21.5" y2="12" />
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+                  </svg>
+                  <span class="sr-only">Switch to light theme</span>
+                </span>
+                <span class="theme-toggle__option theme-toggle__option--to-dark">
+                  <svg class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" />
+                  </svg>
+                  <span class="sr-only">Switch to dark theme</span>
+                </span>
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__cta" href="#connect">Let's Connect</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-header__mobile-actions">
+          <button type="button" class="theme-toggle" data-theme-toggle title="Toggle light and dark theme">
+            <span class="theme-toggle__option theme-toggle__option--to-light">
+              <svg class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.25" />
+                <line x1="12" y1="2.5" x2="12" y2="5" />
+                <line x1="12" y1="19" x2="12" y2="21.5" />
+                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+                <line x1="2.5" y1="12" x2="5" y2="12" />
+                <line x1="19" y1="12" x2="21.5" y2="12" />
+                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+            <span class="theme-toggle__option theme-toggle__option--to-dark">
+              <svg class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" />
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+          </button>
+
+          <button type="button" class="site-header__menu-btn" aria-expanded="false" aria-controls="mobile-nav-sheet"
+            data-menu-toggle>
+            <span data-menu-label>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-sheet" class="mobile-nav-sheet" aria-label="Mobile navigation" data-open="false" hidden>
+        <ul class="mobile-nav-sheet__list">
+          <li class="mobile-nav-sheet__item">
+            <a class="mobile-nav-sheet__link" href="#business-strategy" data-mobile-nav-link>
+              <span>Work</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mobile-nav-sheet__item">
+            <a class="mobile-nav-sheet__link" href="#journey" data-mobile-nav-link>
+              <span>Approach</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mobile-nav-sheet__item">
+            <a class="mobile-nav-sheet__link" href="#connect" data-mobile-nav-link>
+              <span>Let's Connect</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Floating Sticky Glass Pill Navbar on Scroll (Screenshots 6, 7, 8) -->
+    <nav class="floating-pill-nav" id="floating-pill-nav" aria-label="Sticky navigation">
+      <a class="floating-pill-nav__brand" href="#top">Shahista Fatima</a>
+      <div class="floating-pill-nav__links">
+        <a class="floating-pill-nav__link" href="#business-strategy">Work</a>
+        <a class="floating-pill-nav__link" href="#journey">Approach</a>
+      </div>
+      <div class="floating-pill-nav__actions">
+        <button type="button" class="theme-toggle theme-toggle--pill" data-theme-toggle
+          title="Toggle light and dark theme">
+          <span class="theme-toggle__option theme-toggle__option--to-light">
+            <svg class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.25" />
+              <line x1="12" y1="2.5" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="21.5" />
+              <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+              <line x1="2.5" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="21.5" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="theme-toggle__option theme-toggle__option--to-dark">
+            <svg class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" />
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+        <a class="floating-pill-nav__cta" href="#connect">Let's Connect</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- SECTION 01: HOMEPAGE HERO (UNMODIFIED) -->
+      <section class="hero" aria-labelledby="hero-primary-headline">
+        <!-- FOLD 1: Full-Viewport Chromatic Fluted Liquid-Metal Hero (Screenshots 9 & 10) -->
+        <div class="hero-fold-one">
+          <canvas id="hero-shader-canvas" aria-hidden="true"></canvas>
+
+          <div class="hero-fold-one__stage">
+            <div class="hero-fold-one__name-col">
+              <div class="hero-fold-one__name" aria-label="Shahista Fatima">
+                <span class="hero-fold-one__name-line hero-fade" style="--fade-delay: 60;">Shahista</span>
+                <span class="hero-fold-one__name-line hero-fade" style="--fade-delay: 140;">Fatima</span>
+              </div>
+            </div>
+
+            <div class="hero-fold-one__intro-col">
+              <p class="hero-fold-one__role hero-fade" style="--fade-delay: 220;">
+                <span>Business, Strategy, Ventures &amp; Experiences</span>
+                <span class="hero-fold-one__diag-arrow" aria-hidden="true">↘</span>
+              </p>
+              <h1 id="hero-primary-headline" class="hero-fold-one__statement">
+                <span class="hero-word" style="--word-delay: 300;">I</span>
+                <span class="hero-word" style="--word-delay: 365;">build</span>
+                <span class="hero-word" style="--word-delay: 430;">businesses,</span>
+                <span class="hero-word" style="--word-delay: 495;">relationships</span>
+                <span class="hero-word" style="--word-delay: 560;">and</span>
+                <span class="hero-word" style="--word-delay: 625;">experiences</span>
+                <span class="hero-word" style="--word-delay: 690;">that</span>
+                <span class="hero-word" style="--word-delay: 755;">move</span>
+                <span class="hero-word" style="--word-delay: 820;">people</span>
+                <span class="hero-word" style="--word-delay: 885;">forward.</span>
+              </h1>
+            </div>
+          </div>
+
+          <div class="hero-fold-one__meta-row hero-fade" style="--fade-delay: 520;">
+            <div class="hero-meta-item">
+              <span class="hero-meta-item__label">Positioning</span>
+              <p class="hero-meta-item__value">BUSINESS &amp; STRATEGY / VENTURES &amp; EXPERIENCES</p>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-item__label">Experience</span>
+              <p class="hero-meta-item__value">10+ years in the startup ecosystem. 50+ startups trained.</p>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-item__label">Footprint</span>
+              <p class="hero-meta-item__value">Experience across India and the Middle East.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOLD 2: Portrait + Scroll-Illuminated Supporting Copy + Two Directions (Screenshots 6, 7, 8) -->
+        <div class="hero-fold-two" id="hero-intro-section">
+          <div class="hero-fold-two__grid">
+            <div class="hero-fold-two__portrait-col">
+              <div class="hero-portrait-frame">
+                <img class="hero-portrait-img" src="/public/images/shahista-portrait.jpg"
+                  data-portrait-src="/public/images/shahista-portrait.jpg" alt="Portrait of Shahista Fatima" width="649"
+                  height="1024" fetchpriority="high">
+              </div>
+            </div>
+
+            <div class="hero-fold-two__copy-col">
+              <div class="scroll-scrub-wrapper" data-scroll-scrub>
+                <p class="scroll-scrub-paragraph" data-scrub-paragraph="1">
+                  I work at the intersection of business development, sales, strategy, entrepreneurship and experiences.
+                </p>
+                <p class="scroll-scrub-paragraph" data-scrub-paragraph="2">
+                  Over the years, I've worked with businesses, founders, teams and communities to turn ideas into
+                  opportunities, build meaningful connections and create things that bring people together.
+                </p>
+                <p class="scroll-scrub-paragraph" data-scrub-paragraph="3">
+                  My work is driven by curiosity, a willingness to challenge conventions and the belief that meaningful
+                  growth begins with people.
+                </p>
+              </div>
+
+              <nav class="hero-directions" aria-label="Professional pathways">
+                <a class="hero-direction-link" href="#business-strategy">
+                  <span class="hero-direction-label">BUSINESS &amp; STRATEGY</span>
+                  <span class="hero-direction-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="hero-direction-link" href="#ventures-experiences">
+                  <span class="hero-direction-label">VENTURES &amp; EXPERIENCES</span>
+                  <span class="hero-direction-arrow" aria-hidden="true">→</span>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: BUSINESS & STRATEGY (SCROLL-DRIVEN ROTATING WHEEL EXPERIENCE — UNMODIFIED) -->
+      <section id="business-strategy" tabindex="-1" class="bs-section" aria-labelledby="bs-main-headline">
+        <div class="bs-intro">
+          <div class="bs-intro__grid">
+            <div class="bs-intro__eyebrow-col">
+              <span class="bs-eyebrow">02 · BUSINESS &amp; STRATEGY</span>
+            </div>
+
+            <div class="bs-intro__content-col">
+              <h2 id="bs-main-headline" class="bs-headline">
+                I understand what it takes to build, grow and move a business forward.
+              </h2>
+              <p class="bs-subheadline">
+                From sales and business development to partnerships, relationships and strategic thinking, I work at the
+                intersection of people and opportunity.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bs-wheel-scroll-track" id="bs-wheel-scroll-track">
+          <div class="bs-wheel-sticky">
+            <div class="bs-sticky-topbar">
+              <span class="bs-sticky-topbar__eyebrow">02 · BUSINESS &amp; STRATEGY</span>
+              <span class="bs-sticky-topbar__counter" data-bs-top-counter>01 / 06</span>
+            </div>
+
+            <div class="bs-wheel-stage">
+              <div class="bs-wheel-container" id="bs-wheel-container">
+                <svg class="bs-wheel__svg" viewBox="-560 -560 1120 1120" aria-hidden="true" focusable="false">
+                  <circle class="bs-wheel__orbit-outer" cx="0" cy="0" r="496" />
+                  <circle class="bs-wheel__orbit-inner" cx="0" cy="0" r="420" />
+                  <line class="bs-wheel__focal-connector" x1="478" y1="0" x2="542" y2="0" />
+                  <circle class="bs-wheel__focal-reticle" cx="460" cy="0" r="19" />
+
+                  <g class="bs-wheel__rotor" id="bs-wheel-rotor">
+                    <circle class="bs-wheel__track" cx="0" cy="0" r="460" />
+
+                    <g class="bs-wheel__ticks">
+                      <line x1="420.00" y1="0.00" x2="460.00" y2="0.00" class="bs-wheel__tick bs-wheel__tick--major" />
+                      <line x1="445.14" y1="78.49" x2="453.02" y2="79.88" class="bs-wheel__tick" />
+                      <line x1="424.74" y1="154.59" x2="432.26" y2="157.33" class="bs-wheel__tick" />
+                      <line x1="391.44" y1="226.00" x2="398.37" y2="230.00" class="bs-wheel__tick" />
+                      <line x1="346.25" y1="290.54" x2="352.38" y2="295.68" class="bs-wheel__tick" />
+                      <line x1="290.54" y1="346.25" x2="295.68" y2="352.38" class="bs-wheel__tick" />
+                      <line x1="210.00" y1="363.73" x2="230.00" y2="398.37"
+                        class="bs-wheel__tick bs-wheel__tick--major" />
+                      <line x1="154.59" y1="424.74" x2="157.33" y2="432.26" class="bs-wheel__tick" />
+                      <line x1="78.49" y1="445.14" x2="79.88" y2="453.02" class="bs-wheel__tick" />
+                      <line x1="0.00" y1="452.00" x2="0.00" y2="460.00" class="bs-wheel__tick" />
+                      <line x1="-78.49" y1="445.14" x2="-79.88" y2="453.02" class="bs-wheel__tick" />
+                      <line x1="-154.59" y1="424.74" x2="-157.33" y2="432.26" class="bs-wheel__tick" />
+                      <line x1="-210.00" y1="363.73" x2="-230.00" y2="398.37"
+                        class="bs-wheel__tick bs-wheel__tick--major" />
+                      <line x1="-290.54" y1="346.25" x2="-295.68" y2="352.38" class="bs-wheel__tick" />
+                      <line x1="-346.25" y1="290.54" x2="-352.38" y2="295.68" class="bs-wheel__tick" />
+                      <line x1="-391.44" y1="226.00" x2="-398.37" y2="230.00" class="bs-wheel__tick" />
+                      <line x1="-424.74" y1="154.59" x2="-432.26" y2="157.33" class="bs-wheel__tick" />
+                      <line x1="-445.14" y1="78.49" x2="-453.02" y2="79.88" class="bs-wheel__tick" />
+                      <line x1="-420.00" y1="0.00" x2="-460.00" y2="0.00"
+                        class="bs-wheel__tick bs-wheel__tick--major" />
+                      <line x1="-445.14" y1="-78.49" x2="-453.02" y2="-79.88" class="bs-wheel__tick" />
+                      <line x1="-424.74" y1="-154.59" x2="-432.26" y2="-157.33" class="bs-wheel__tick" />
+                      <line x1="-391.44" y1="-226.00" x2="-398.37" y2="-230.00" class="bs-wheel__tick" />
+                      <line x1="-346.25" y1="-290.54" x2="-352.38" y2="-295.68" class="bs-wheel__tick" />
+                      <line x1="-290.54" y1="-346.25" x2="-295.68" y2="-352.38" class="bs-wheel__tick" />
+                      <line x1="-210.00" y1="-363.73" x2="-230.00" y2="-398.37"
+                        class="bs-wheel__tick bs-wheel__tick--major" />
+                      <line x1="-154.59" y1="-424.74" x2="-157.33" y2="-432.26" class="bs-wheel__tick" />
+                      <line x1="-78.49" y1="-445.14" x2="-79.88" y2="-453.02" class="bs-wheel__tick" />
+                      <line x1="0.00" y1="-452.00" x2="0.00" y2="-460.00" class="bs-wheel__tick" />
+                      <line x1="78.49" y1="-445.14" x2="79.88" y2="-453.02" class="bs-wheel__tick" />
+                      <line x1="154.59" y1="-424.74" x2="157.33" y2="-432.26" class="bs-wheel__tick" />
+                      <line x1="210.00" y1="-363.73" x2="230.00" y2="-398.37"
+                        class="bs-wheel__tick bs-wheel__tick--major" />
+                      <line x1="290.54" y1="-346.25" x2="295.68" y2="-352.38" class="bs-wheel__tick" />
+                      <line x1="346.25" y1="-290.54" x2="352.38" y2="-295.68" class="bs-wheel__tick" />
+                      <line x1="391.44" y1="-226.00" x2="398.37" y2="-230.00" class="bs-wheel__tick" />
+                      <line x1="424.74" y1="-154.59" x2="432.26" y2="-157.33" class="bs-wheel__tick" />
+                      <line x1="445.14" y1="-78.49" x2="453.02" y2="-79.88" class="bs-wheel__tick" />
+                    </g>
+
+                    <g class="bs-wheel__nodes">
+                      <g class="bs-wheel__node is-active" data-wheel-node="0" transform="translate(460.00, 0.00)">
+                        <circle class="bs-wheel__node-Pulse" cx="0" cy="0" r="14" />
+                        <circle class="bs-wheel__node-dot" cx="0" cy="0" r="5.5" />
+                        <g class="bs-wheel__node-num-pos" transform="translate(34.00, 0.00)">
+                          <g class="bs-wheel__node-counter-rot" data-wheel-counter-rot>
+                            <text class="bs-wheel__node-num" x="0" y="-8" text-anchor="middle"
+                              dominant-baseline="central">01</text>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="bs-wheel__node" data-wheel-node="1" transform="translate(230.00, 398.37)">
+                        <circle class="bs-wheel__node-Pulse" cx="0" cy="0" r="14" />
+                        <circle class="bs-wheel__node-dot" cx="0" cy="0" r="5.5" />
+                        <g class="bs-wheel__node-num-pos" transform="translate(17.00, 29.44)">
+                          <g class="bs-wheel__node-counter-rot" data-wheel-counter-rot>
+                            <text class="bs-wheel__node-num" x="0" y="-8" text-anchor="middle"
+                              dominant-baseline="central">02</text>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="bs-wheel__node" data-wheel-node="2" transform="translate(-230.00, 398.37)">
+                        <circle class="bs-wheel__node-Pulse" cx="0" cy="0" r="14" />
+                        <circle class="bs-wheel__node-dot" cx="0" cy="0" r="5.5" />
+                        <g class="bs-wheel__node-num-pos" transform="translate(-17.00, 29.44)">
+                          <g class="bs-wheel__node-counter-rot" data-wheel-counter-rot>
+                            <text class="bs-wheel__node-num" x="0" y="-8" text-anchor="middle"
+                              dominant-baseline="central">03</text>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="bs-wheel__node" data-wheel-node="3" transform="translate(-460.00, 0.00)">
+                        <circle class="bs-wheel__node-Pulse" cx="0" cy="0" r="14" />
+                        <circle class="bs-wheel__node-dot" cx="0" cy="0" r="5.5" />
+                        <g class="bs-wheel__node-num-pos" transform="translate(-34.00, 0.00)">
+                          <g class="bs-wheel__node-counter-rot" data-wheel-counter-rot>
+                            <text class="bs-wheel__node-num" x="0" y="-8" text-anchor="middle"
+                              dominant-baseline="central">04</text>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="bs-wheel__node" data-wheel-node="4" transform="translate(-230.00, -398.37)">
+                        <circle class="bs-wheel__node-Pulse" cx="0" cy="0" r="14" />
+                        <circle class="bs-wheel__node-dot" cx="0" cy="0" r="5.5" />
+                        <g class="bs-wheel__node-num-pos" transform="translate(-17.00, -29.44)">
+                          <g class="bs-wheel__node-counter-rot" data-wheel-counter-rot>
+                            <text class="bs-wheel__node-num" x="0" y="-8" text-anchor="middle"
+                              dominant-baseline="central">05</text>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="bs-wheel__node" data-wheel-node="5" transform="translate(230.00, -398.37)">
+                        <circle class="bs-wheel__node-Pulse" cx="0" cy="0" r="14" />
+                        <circle class="bs-wheel__node-dot" cx="0" cy="0" r="5.5" />
+                        <g class="bs-wheel__node-num-pos" transform="translate(17.00, -29.44)">
+                          <g class="bs-wheel__node-counter-rot" data-wheel-counter-rot>
+                            <text class="bs-wheel__node-num" x="0" y="-8" text-anchor="middle"
+                              dominant-baseline="central">06</text>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="bs-content-stage">
+                <div class="bs-panels-stack">
+                  <article id="cap-business-development" class="bs-panel is-active" data-bs-panel="0"
+                    aria-hidden="false">
+                    <div class="bs-panel__meta"><span class="bs-panel__index">01 / 06</span></div>
+                    <h3 class="bs-panel__title">BUSINESS DEVELOPMENT</h3>
+                    <p class="bs-panel__statement">Finding the opportunity is only the beginning.</p>
+                    <div class="bs-panel__narrative">
+                      <p class="bs-panel__paragraph">I enjoy understanding where a business can genuinely grow,
+                        identifying the right market conversations and opening doors that others overlook.</p>
+                      <p class="bs-panel__paragraph">For me, business development isn't about cold volume — it is about
+                        commercial instinct, reading the room and turning early opportunities into relationships that
+                        create real value.</p>
+                    </div>
+                    <ul class="bs-panel__keywords" aria-label="BUSINESS DEVELOPMENT keywords">
+                      <li class="bs-panel__keyword" style="--kw-idx: 0;">Identifying opportunities</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 1;">Market conversations</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 2;">Prospecting</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 3;">Relationship-led growth</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 4;">Commercial thinking</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 5;">Moving opportunities forward</li>
+                    </ul>
+                  </article>
+
+                  <article id="cap-sales-relationships" class="bs-panel" data-bs-panel="1" aria-hidden="true">
+                    <div class="bs-panel__meta"><span class="bs-panel__index">02 / 06</span></div>
+                    <h3 class="bs-panel__title">SALES &amp; RELATIONSHIP BUILDING</h3>
+                    <p class="bs-panel__statement">People buy conviction, clarity and trust — long before they buy a
+                      product.</p>
+                    <div class="bs-panel__narrative">
+                      <p class="bs-panel__paragraph">Building relationships that go beyond the transaction.</p>
+                      <p class="bs-panel__paragraph">Focus on understanding people, meaningful conversations,
+                        stakeholder relationships, negotiation, trust and long-term connections.</p>
+                    </div>
+                    <ul class="bs-panel__keywords" aria-label="SALES & RELATIONSHIP BUILDING keywords">
+                      <li class="bs-panel__keyword" style="--kw-idx: 0;">Sales</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 1;">Communication</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 2;">Client relationships</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 3;">Negotiation</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 4;">Stakeholder management</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 5;">Trust building</li>
+                    </ul>
+                  </article>
+
+                  <article id="cap-strategy-problem-solving" class="bs-panel" data-bs-panel="2" aria-hidden="true">
+                    <div class="bs-panel__meta"><span class="bs-panel__index">03 / 06</span></div>
+                    <h3 class="bs-panel__title">STRATEGY &amp; PROBLEM SOLVING</h3>
+                    <p class="bs-panel__statement">The right question can change the direction of an entire business.
+                    </p>
+                    <div class="bs-panel__narrative">
+                      <p class="bs-panel__paragraph">Looking at challenges from multiple perspectives, questioning
+                        assumptions and finding a practical path forward.</p>
+                    </div>
+                    <ul class="bs-panel__keywords" aria-label="STRATEGY & PROBLEM SOLVING keywords">
+                      <li class="bs-panel__keyword" style="--kw-idx: 0;">Strategic thinking</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 1;">Problem identification</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 2;">Critical thinking</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 3;">Decision-making</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 4;">Prioritisation</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 5;">Business direction</li>
+                    </ul>
+                  </article>
+
+                  <article id="cap-partnerships-networks" class="bs-panel" data-bs-panel="3" aria-hidden="true">
+                    <div class="bs-panel__meta"><span class="bs-panel__index">04 / 06</span></div>
+                    <h3 class="bs-panel__title">PARTNERSHIPS &amp; NETWORKS</h3>
+                    <p class="bs-panel__statement">The right connection can create opportunities neither side could
+                      create alone.</p>
+                    <div class="bs-panel__narrative">
+                      <p class="bs-panel__paragraph">Creating meaningful connections between people, organisations and
+                        opportunities.</p>
+                    </div>
+                    <ul class="bs-panel__keywords" aria-label="PARTNERSHIPS & NETWORKS keywords">
+                      <li class="bs-panel__keyword" style="--kw-idx: 0;">Partnerships</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 1;">Collaborations</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 2;">Networking</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 3;">Stakeholder relationships</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 4;">Opportunity mapping</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 5;">Relationship ecosystems</li>
+                    </ul>
+                  </article>
+
+                  <article id="cap-community-experiences" class="bs-panel" data-bs-panel="4" aria-hidden="true">
+                    <div class="bs-panel__meta"><span class="bs-panel__index">05 / 06</span></div>
+                    <h3 class="bs-panel__title">COMMUNITY &amp; EXPERIENCES</h3>
+                    <p class="bs-panel__statement">The most meaningful things often happen when people come together.
+                    </p>
+                    <div class="bs-panel__narrative">
+                      <p class="bs-panel__paragraph">Creating environments, experiences and communities that encourage
+                        people to connect, participate and collaborate.</p>
+                    </div>
+                    <ul class="bs-panel__keywords" aria-label="COMMUNITY & EXPERIENCES keywords">
+                      <li class="bs-panel__keyword" style="--kw-idx: 0;">Community building</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 1;">Events</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 2;">Experiences</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 3;">Engagement</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 4;">Collaboration</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 5;">Meaningful interactions</li>
+                    </ul>
+                  </article>
+
+                  <article id="cap-execution" class="bs-panel" data-bs-panel="5" aria-hidden="true">
+                    <div class="bs-panel__meta"><span class="bs-panel__index">06 / 06</span></div>
+                    <h3 class="bs-panel__title">EXECUTION</h3>
+                    <p class="bs-panel__statement">Ideas are only as good as what you do with them.</p>
+                    <div class="bs-panel__narrative">
+                      <p class="bs-panel__paragraph">Taking ownership, coordinating people and resources, solving
+                        problems and making sure things actually happen.</p>
+                    </div>
+                    <ul class="bs-panel__keywords" aria-label="EXECUTION keywords">
+                      <li class="bs-panel__keyword" style="--kw-idx: 0;">Ownership</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 1;">Coordination</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 2;">Planning</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 3;">Execution</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 4;">Follow-through</li>
+                      <li class="bs-panel__keyword" style="--kw-idx: 5;">Problem solving</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="bs-scroll-hud" id="bs-scroll-hud" data-hud-state="prompt">
+              <div class="bs-scroll-hud__prompt">
+                <span>[ SCROLL TO EXPLORE ]</span>
+              </div>
+
+              <div class="bs-scroll-hud__progress">
+                <span class="bs-progress__num" data-bs-progress-num>01</span>
+                <div class="bs-progress__bar-track" aria-hidden="true">
+                  <div class="bs-progress__bar-fill" id="bs-progress-bar-fill"></div>
+                </div>
+                <span class="bs-progress__total">06</span>
+                <div class="bs-progress__dots">
+                  <button type="button" class="bs-progress__dot is-active" data-bs-dot="0"
+                    aria-label="Go to capability 01: BUSINESS DEVELOPMENT"></button>
+                  <button type="button" class="bs-progress__dot" data-bs-dot="1"
+                    aria-label="Go to capability 02: SALES & RELATIONSHIP BUILDING"></button>
+                  <button type="button" class="bs-progress__dot" data-bs-dot="2"
+                    aria-label="Go to capability 03: STRATEGY & PROBLEM SOLVING"></button>
+                  <button type="button" class="bs-progress__dot" data-bs-dot="3"
+                    aria-label="Go to capability 04: PARTNERSHIPS & NETWORKS"></button>
+                  <button type="button" class="bs-progress__dot" data-bs-dot="4"
+                    aria-label="Go to capability 05: COMMUNITY & EXPERIENCES"></button>
+                  <button type="button" class="bs-progress__dot" data-bs-dot="5"
+                    aria-label="Go to capability 06: EXECUTION"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bs-ending">
+          <div class="bs-ending__grid">
+            <div class="bs-ending__thought-col">
+              <p class="bs-ending__headline">Business is rarely just about the business.</p>
+              <p class="bs-ending__subcopy">It's about people, relationships, timing, trust and knowing when to act.</p>
+            </div>
+
+            <div class="bs-ending__cta-col">
+              <a class="bs-ending__cta" href="#journey">
+                <span class="bs-ending__cta-meta">NEXT SECTION</span>
+                <span class="bs-ending__cta-row">
+                  <span class="bs-ending__cta-label">THE JOURNEY</span>
+                  <span class="bs-ending__cta-arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: THE JOURNEY (BEGIN -> BUILD -> EVOLVE -> LEAD) -->
+      <section id="journey" tabindex="-1" class="journey-section" aria-labelledby="journey-main-heading">
+        <div id="approach" class="section-slot" aria-hidden="true"></div>
+
+        <!-- 1. Calm Editorial Opening Introduction (Section 04) -->
+        <div class="journey-intro" data-journey-intro>
+          <div class="journey-intro__grid">
+            <div class="journey-intro__eyebrow-col">
+              <span class="journey-eyebrow">THE JOURNEY</span>
+            </div>
+
+            <div class="journey-intro__content-col">
+              <h2 id="journey-main-heading" class="journey-heading">
+                How I got here.
+              </h2>
+              <p class="journey-supporting">
+                My career has never been about following a straight line. It has been about learning how people,
+                businesses and opportunities connect — and carrying those lessons into everything I build next.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Scroll-Driven Four-Stage Storytelling Experience (Sections 05–12) -->
+        <div class="journey-scroll-track" id="journey-scroll-track">
+          <div class="journey-sticky">
+            <!-- Top Bar: Section Label + Minimal 4-Part Progress Indicator (Section 10) -->
+            <div class="journey-topbar">
+              <span class="journey-topbar__label">THE JOURNEY</span>
+
+              <nav class="journey-indicator" aria-label="Journey chapters">
+                <button type="button" class="journey-indicator__step is-active" data-journey-nav="0"
+                  aria-label="Go to chapter 01: BEGIN" aria-current="step">
+                  <span class="journey-indicator__num">01</span>
+                  <span class="journey-indicator__line" aria-hidden="true">
+                    <span class="journey-indicator__line-fill" data-journey-line-fill="0"></span>
+                  </span>
+                </button>
+                <button type="button" class="journey-indicator__step" data-journey-nav="1"
+                  aria-label="Go to chapter 02: BUILD" aria-current="false">
+                  <span class="journey-indicator__num">02</span>
+                  <span class="journey-indicator__line" aria-hidden="true">
+                    <span class="journey-indicator__line-fill" data-journey-line-fill="1"></span>
+                  </span>
+                </button>
+                <button type="button" class="journey-indicator__step" data-journey-nav="2"
+                  aria-label="Go to chapter 03: EVOLVE" aria-current="false">
+                  <span class="journey-indicator__num">03</span>
+                  <span class="journey-indicator__line" aria-hidden="true">
+                    <span class="journey-indicator__line-fill" data-journey-line-fill="2"></span>
+                  </span>
+                </button>
+                <button type="button" class="journey-indicator__step" data-journey-nav="3"
+                  aria-label="Go to chapter 04: LEAD" aria-current="false">
+                  <span class="journey-indicator__num">04</span>
+                  <span class="journey-indicator__line" aria-hidden="true">
+                    <span class="journey-indicator__line-fill" data-journey-line-fill="3"></span>
+                  </span>
+                </button>
+              </nav>
+            </div>
+
+            <!-- Asymmetric Stage: Single Unified Stack (Pinned on Desktop, Vertical Flow on Mobile) -->
+            <div class="journey-stage">
+              <div class="journey-stage__horizon" id="journey-horizon-line" aria-hidden="true"></div>
+
+              <div class="journey-chapters-stack">
+                <!-- STAGE 01 — BEGIN -->
+                <article class="journey-chapter journey-chapter--begin is-active" data-journey-chapter="0"
+                  aria-hidden="false">
+                  <div class="journey-chapter__left">
+                    <div class="journey-chapter__meta" data-j-num="0">
+                      <span class="journey-chapter__number">01</span>
+                      <span class="journey-chapter__divider" aria-hidden="true">—</span>
+                      <span class="journey-chapter__subthought">A foundation is formed.</span>
+                    </div>
+                    <div class="journey-chapter__word-mask">
+                      <h3 class="journey-chapter__word" data-j-title="0">BEGIN</h3>
+                    </div>
+                  </div>
+
+                  <div class="journey-chapter__right">
+                    <div class="journey-chapter__narrative" data-j-narrative="0">
+                      <p class="journey-chapter__theme">Finding her voice.</p>
+                      <p class="journey-chapter__copy">
+                        Every journey starts with a willingness to learn. Mine began with curiosity — about people,
+                        about how things work, and about the opportunities that exist when you look a little closer.
+                      </p>
+                    </div>
+                    <ul class="journey-chapter__concepts" data-j-keywords="0" aria-label="BEGIN supporting concepts">
+                      <li class="journey-concept" style="--c-idx: 0;">Curiosity</li>
+                      <li class="journey-concept" style="--c-idx: 1;">Communication</li>
+                      <li class="journey-concept" style="--c-idx: 2;">Learning</li>
+                      <li class="journey-concept" style="--c-idx: 3;">Perspective</li>
+                      <li class="journey-concept" style="--c-idx: 4;">People</li>
+                    </ul>
+                    <div class="journey-chapter__visual-wrap" data-j-visual="0">
+                      <div class="journey-shift" data-journey-visual="0">
+                        <div class="journey-shift__col journey-shift__col--transition">
+                          <span class="journey-shift__label">THE SHIFT</span>
+                          <div class="journey-shift__flow">
+                            <span class="journey-shift__from">Observation</span>
+                            <span class="journey-shift__arrow" aria-hidden="true">→</span>
+                            <span class="journey-shift__to">Intentional Curiosity</span>
+                          </div>
+                        </div>
+                        <div class="journey-shift__col journey-shift__col--principle">
+                          <span class="journey-shift__label">CARRIED FORWARD</span>
+                          <p class="journey-shift__principle">Listen first — the real opportunity usually lives in what
+                            is not being said yet.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- STAGE 02 — BUILD -->
+                <article class="journey-chapter journey-chapter--build" data-journey-chapter="1" aria-hidden="true">
+                  <div class="journey-chapter__left">
+                    <div class="journey-chapter__meta" data-j-num="1">
+                      <span class="journey-chapter__number">02</span>
+                      <span class="journey-chapter__divider" aria-hidden="true">—</span>
+                      <span class="journey-chapter__subthought">Knowledge becomes experience.</span>
+                    </div>
+                    <div class="journey-chapter__word-mask">
+                      <h3 class="journey-chapter__word" data-j-title="1">BUILD</h3>
+                    </div>
+                  </div>
+
+                  <div class="journey-chapter__right">
+                    <div class="journey-chapter__narrative" data-j-narrative="1">
+                      <p class="journey-chapter__theme">Turning learning into experience.</p>
+                      <p class="journey-chapter__copy">
+                        Experience taught me that business is never only about the product or the numbers. It is about
+                        understanding people, building trust, navigating conversations and recognising the opportunity
+                        behind them.
+                      </p>
+                    </div>
+                    <ul class="journey-chapter__concepts" data-j-keywords="1" aria-label="BUILD supporting concepts">
+                      <li class="journey-concept" style="--c-idx: 0;">Business</li>
+                      <li class="journey-concept" style="--c-idx: 1;">Sales</li>
+                      <li class="journey-concept" style="--c-idx: 2;">Trust</li>
+                      <li class="journey-concept" style="--c-idx: 3;">Negotiation</li>
+                      <li class="journey-concept" style="--c-idx: 4;">Relationships</li>
+                      <li class="journey-concept" style="--c-idx: 5;">Execution</li>
+                    </ul>
+                    <div class="journey-chapter__visual-wrap" data-j-visual="1">
+                      <div class="journey-shift" data-journey-visual="1">
+                        <div class="journey-shift__col journey-shift__col--transition">
+                          <span class="journey-shift__label">THE SHIFT</span>
+                          <div class="journey-shift__flow">
+                            <span class="journey-shift__from">Transactions</span>
+                            <span class="journey-shift__arrow" aria-hidden="true">→</span>
+                            <span class="journey-shift__to">Compounding Trust</span>
+                          </div>
+                        </div>
+                        <div class="journey-shift__col journey-shift__col--principle">
+                          <span class="journey-shift__label">CARRIED FORWARD</span>
+                          <p class="journey-shift__principle">Relationships outlast every transaction. When people trust
+                            your intent, doors stay open.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- STAGE 03 — EVOLVE -->
+                <article class="journey-chapter journey-chapter--evolve" data-journey-chapter="2" aria-hidden="true">
+                  <div class="journey-chapter__left">
+                    <div class="journey-chapter__meta" data-j-num="2">
+                      <span class="journey-chapter__number">03</span>
+                      <span class="journey-chapter__divider" aria-hidden="true">—</span>
+                      <span class="journey-chapter__subthought">Perspective becomes broader.</span>
+                    </div>
+                    <div class="journey-chapter__word-mask">
+                      <h3 class="journey-chapter__word" data-j-title="2">EVOLVE</h3>
+                    </div>
+                  </div>
+
+                  <div class="journey-chapter__right">
+                    <div class="journey-chapter__narrative" data-j-narrative="2">
+                      <p class="journey-chapter__theme">Seeing beyond the immediate.</p>
+                      <p class="journey-chapter__copy">
+                        Over time, I began seeing the bigger picture — how ideas, people, businesses and experiences
+                        influence one another. That perspective changed the way I approach opportunities.
+                      </p>
+                    </div>
+                    <ul class="journey-chapter__concepts" data-j-keywords="2" aria-label="EVOLVE supporting concepts">
+                      <li class="journey-concept" style="--c-idx: 0;">Strategy</li>
+                      <li class="journey-concept" style="--c-idx: 1;">Ventures</li>
+                      <li class="journey-concept" style="--c-idx: 2;">Community</li>
+                      <li class="journey-concept" style="--c-idx: 3;">Connections</li>
+                      <li class="journey-concept" style="--c-idx: 4;">Ideas</li>
+                      <li class="journey-concept" style="--c-idx: 5;">Experiences</li>
+                    </ul>
+                    <div class="journey-chapter__visual-wrap" data-j-visual="2">
+                      <div class="journey-shift" data-journey-visual="2">
+                        <div class="journey-shift__col journey-shift__col--transition">
+                          <span class="journey-shift__label">THE SHIFT</span>
+                          <div class="journey-shift__flow">
+                            <span class="journey-shift__from">Isolated Ideas</span>
+                            <span class="journey-shift__arrow" aria-hidden="true">→</span>
+                            <span class="journey-shift__to">Connected Ecosystems</span>
+                          </div>
+                        </div>
+                        <div class="journey-shift__col journey-shift__col--principle">
+                          <span class="journey-shift__label">CARRIED FORWARD</span>
+                          <p class="journey-shift__principle">Meaningful growth happens when you connect the right
+                            people in the right environment.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- STAGE 04 — LEAD -->
+                <article class="journey-chapter journey-chapter--lead" data-journey-chapter="3" aria-hidden="true">
+                  <div class="journey-chapter__left">
+                    <div class="journey-chapter__meta" data-j-num="3">
+                      <span class="journey-chapter__number">04</span>
+                      <span class="journey-chapter__divider" aria-hidden="true">—</span>
+                      <span class="journey-chapter__subthought">Experience becomes direction.</span>
+                    </div>
+                    <div class="journey-chapter__word-mask">
+                      <h3 class="journey-chapter__word" data-j-title="3">LEAD</h3>
+                    </div>
+                  </div>
+
+                  <div class="journey-chapter__right">
+                    <div class="journey-chapter__narrative" data-j-narrative="3">
+                      <p class="journey-chapter__theme">Creating direction.</p>
+                      <p class="journey-chapter__copy">
+                        Today, I bring those experiences together — working across business, strategy, ventures and
+                        experiences, while creating meaningful connections and moving ideas forward.
+                      </p>
+                    </div>
+                    <ul class="journey-chapter__concepts" data-j-keywords="3" aria-label="LEAD supporting concepts">
+                      <li class="journey-concept" style="--c-idx: 0;">Leadership</li>
+                      <li class="journey-concept" style="--c-idx: 1;">Direction</li>
+                      <li class="journey-concept" style="--c-idx: 2;">Strategy</li>
+                      <li class="journey-concept" style="--c-idx: 3;">Initiative</li>
+                      <li class="journey-concept" style="--c-idx: 4;">Building</li>
+                      <li class="journey-concept" style="--c-idx: 5;">Impact</li>
+                    </ul>
+                    <div class="journey-chapter__visual-wrap" data-j-visual="3">
+                      <div class="journey-shift" data-journey-visual="3">
+                        <div class="journey-shift__col journey-shift__col--transition">
+                          <span class="journey-shift__label">THE SHIFT</span>
+                          <div class="journey-shift__flow">
+                            <span class="journey-shift__from">Lived Experience</span>
+                            <span class="journey-shift__arrow" aria-hidden="true">→</span>
+                            <span class="journey-shift__to">Strategic Direction</span>
+                          </div>
+                        </div>
+                        <div class="journey-shift__col journey-shift__col--principle">
+                          <span class="journey-shift__label">CARRIED FORWARD</span>
+                          <p class="journey-shift__principle">Clarity and follow-through turn good ideas into outcomes
+                            that actually move people forward.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Quiet, Powerful Closing Reflection (Section 13) -->
+        <div class="journey-ending" data-journey-ending>
+          <div class="journey-ending__grid">
+            <div class="journey-ending__meta-col">
+              <span class="journey-eyebrow">PERSPECTIVE</span>
+            </div>
+
+            <div class="journey-ending__statement-col">
+              <p class="journey-ending__line">Every chapter taught me something.</p>
+              <p class="journey-ending__line">Every connection opened another door.</p>
+              <p class="journey-ending__line journey-ending__line--emphasis">And every experience changed the way I
+                build what comes next.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: VENTURES & INITIATIVES (SELECTED WORK BLUEPRINT) -->
+      <section id="ventures-experiences" tabindex="-1" class="ventures-section" aria-labelledby="ventures-main-heading">
+        <div id="ventures" class="section-slot" aria-hidden="true"></div>
+
+        <!-- 1. Section Introduction -->
+        <div class="ventures-intro" data-ventures-reveal>
+          <div class="ventures-intro__grid">
+            <div class="ventures-intro__label-col">
+              <span class="ventures-label">Ventures &amp; Initiatives</span>
+            </div>
+
+            <div class="ventures-intro__content-col">
+              <h2 id="ventures-main-heading" class="ventures-heading">
+                Things I've built, shaped &amp; brought to life.
+              </h2>
+              <p class="ventures-supporting">
+                From curating experiences and building communities to creating spaces for people to connect, these are
+                some of the ventures that bring my ideas to life.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Ventures Showcase -->
+        <div class="ventures-list">
+          <!-- PROJECT 01 — HOUSE OF SHARI -->
+          <article id="venture-house-of-shari" class="venture-card" data-venture-card>
+            <div class="venture-card__info">
+              <header class="venture-card__header">
+                <div class="venture-card__eyebrow-row">
+                  <span class="venture-card__number">01</span>
+                  <span class="venture-card__divider" aria-hidden="true">·</span>
+                  <span class="venture-card__category">Events · Curation · Experiences</span>
+                </div>
+                <h3 class="venture-card__title">
+                  <a class="card-link" href="#venture-house-of-shari">House of SHARI</a>
+                </h3>
+                <p class="venture-card__description">
+                  A parent venture for thoughtfully curated events and experiences, conceptualised and brought to life
+                  by Shahista.
+                </p>
+              </header>
+
+              <div class="venture-card__bottom">
+                <dl class="venture-card__meta">
+                  <div class="venture-card__meta-item">
+                    <dt class="venture-card__meta-label">Structure</dt>
+                    <dd class="venture-card__meta-value">Parent venture for curated events</dd>
+                  </div>
+                  <div class="venture-card__meta-item">
+                    <dt class="venture-card__meta-label">Focus</dt>
+                    <dd class="venture-card__meta-value">Conceptualisation &amp; experience curation</dd>
+                  </div>
+                </dl>
+
+                <footer class="venture-card__footer">
+                  <span class="venture-card__action">
+                    <span>View</span>
+                    <span class="venture-card__arrow" aria-hidden="true">→</span>
+                  </span>
+                </footer>
+              </div>
+            </div>
+
+            <div class="venture-card__media venture-card__media--logo venture-card__media--house-of-shari">
+              <img class="venture-card__img venture-card__img--logo venture-card__img--house-of-shari"
+                src="/public/images/ventures/house-of-shari.jpg"
+                data-replace-src="/public/images/ventures/house-of-shari.jpg" alt="House of SHARI — Brand logo"
+                width="400" height="400" loading="lazy">
+            </div>
+          </article>
+
+          <!-- PROJECT 02 — NAKAMAKAI -->
+          <article id="venture-nakamakai" class="venture-card" data-venture-card>
+            <div class="venture-card__info">
+              <header class="venture-card__header">
+                <div class="venture-card__eyebrow-row">
+                  <span class="venture-card__number">02</span>
+                  <span class="venture-card__divider" aria-hidden="true">·</span>
+                  <span class="venture-card__category">Anime · Japanese Culture · Community</span>
+                </div>
+                <h3 class="venture-card__title">
+                  <a class="card-link" href="#venture-nakamakai">NAKAMAKAI</a>
+                </h3>
+                <p class="venture-card__description">
+                  Hyderabad’s anime and Japanese-culture community, bringing fan groups, cosplayers, gamers and creators
+                  together through shared experiences.
+                </p>
+              </header>
+
+              <div class="venture-card__bottom">
+                <dl class="venture-card__meta">
+                  <div class="venture-card__meta-item">
+                    <dt class="venture-card__meta-label">Location</dt>
+                    <dd class="venture-card__meta-value">Hyderabad</dd>
+                  </div>
+                  <div class="venture-card__meta-item">
+                    <dt class="venture-card__meta-label">Cadence</dt>
+                    <dd class="venture-card__meta-value">Events roughly every two months</dd>
+                  </div>
+                </dl>
+
+                <footer class="venture-card__footer">
+                  <span class="venture-card__action">
+                    <span>View</span>
+                    <span class="venture-card__arrow" aria-hidden="true">→</span>
+                  </span>
+                </footer>
+              </div>
+            </div>
+
+            <div class="venture-card__media venture-card__media--logo venture-card__media--nakamakai">
+              <img class="venture-card__img venture-card__img--logo venture-card__img--nakamakai"
+                src="/public/images/ventures/nakamakai.png" data-replace-src="/public/images/ventures/nakamakai.png"
+                alt="NAKAMAKAI — Brand logo" width="1024" height="361" loading="lazy">
+            </div>
+          </article>
+
+          <!-- PROJECT 03 — RESET -->
+          <article id="venture-reset" class="venture-card" data-venture-card>
+            <div class="venture-card__info">
+              <header class="venture-card__header">
+                <div class="venture-card__eyebrow-row">
+                  <span class="venture-card__number">03</span>
+                  <span class="venture-card__divider" aria-hidden="true">·</span>
+                  <span class="venture-card__category">Wellbeing · Connection · Screen-free Experiences</span>
+                </div>
+                <h3 class="venture-card__title">
+                  <a class="card-link" href="#venture-reset">RESET</a>
+                </h3>
+                <p class="venture-card__description">
+                  A screen-free workshop series creating space for people to disconnect from their phones, participate
+                  in psychology-informed activities, and reconnect through challenges and honest conversation.
+                </p>
+              </header>
+
+              <div class="venture-card__bottom">
+                <dl class="venture-card__meta">
+                  <div class="venture-card__meta-item">
+                    <dt class="venture-card__meta-label">Launched</dt>
+                    <dd class="venture-card__meta-value">August 2026 · Runs every two weeks</dd>
+                  </div>
+                  <div class="venture-card__meta-item">
+                    <dt class="venture-card__meta-label">Traction</dt>
+                    <dd class="venture-card__meta-value">Began with 15 planned participants; grew to a waiting list</dd>
+                  </div>
+                </dl>
+
+                <footer class="venture-card__footer">
+                  <span class="venture-card__action">
+                    <span>View</span>
+                    <span class="venture-card__arrow" aria-hidden="true">→</span>
+                  </span>
+                </footer>
+              </div>
+            </div>
+
+            <div class="venture-card__media venture-card__media--logo venture-card__media--reset">
+              <img class="venture-card__img venture-card__img--logo venture-card__img--reset"
+                src="/public/images/ventures/reset.png" data-replace-src="/public/images/ventures/reset.png"
+                alt="RESET — Brand logo" width="1024" height="166" loading="lazy">
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. What's Next — Closing Teaser (Section 11) -->
+        <div class="ventures-next" data-ventures-reveal>
+          <div class="ventures-next__grid">
+            <div class="ventures-next__label-col">
+              <span class="ventures-label">What's next</span>
+            </div>
+
+            <div class="ventures-next__content-col">
+              <h3 class="ventures-next__heading">There's more taking shape.</h3>
+              <p class="ventures-next__copy">
+                A new year of ideas, experiences and programmes is already in motion — including new ways to bring RESET
+                to families and organisations.
+              </p>
+              <ul class="ventures-next__tags" aria-label="Upcoming initiatives">
+                <li class="ventures-next__tag">RESET · Families</li>
+                <li class="ventures-next__tag">RESET · Organisations</li>
+                <li class="ventures-next__tag">New events &amp; programmes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: IMPACT & RECOGNITION -->
+      <section id="impact" tabindex="-1" class="impact-section" aria-labelledby="impact-main-heading">
+        <!-- 1. Editorial Section Header -->
+        <div class="impact-intro" data-impact-reveal>
+          <div class="impact-intro__grid">
+            <div class="impact-intro__label-col">
+              <span class="impact-label">Impact &amp; Recognition</span>
+            </div>
+
+            <div class="impact-intro__content-col">
+              <h2 id="impact-main-heading" class="impact-heading">
+                Numbers and recognition behind the work.
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Impact Numbers — Architectural Stat Ledger -->
+        <div class="impact-stats" data-impact-stats>
+          <div class="impact-stats__grid" role="list" aria-label="Key impact figures">
+            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 0;">
+              <p class="impact-stat__value" data-count-target="10" data-count-pad="0" data-count-suffix="+">10+</p>
+              <h3 class="impact-stat__label">YEARS IN THE STARTUP ECOSYSTEM</h3>
+              <p class="impact-stat__context">Over a decade of experience working within the startup ecosystem, building
+                strategy and growth.</p>
+            </article>
+
+            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 1;">
+              <p class="impact-stat__value" data-count-target="50" data-count-pad="0" data-count-suffix="+">50+</p>
+              <h3 class="impact-stat__label">STARTUPS TRAINED</h3>
+              <p class="impact-stat__context">Startups trained to pitch to venture capitalists across India and the
+                Middle East.</p>
+            </article>
+
+            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 2;">
+              <p class="impact-stat__value" data-count-target="2" data-count-pad="2" data-count-suffix="">02</p>
+              <h3 class="impact-stat__label">FLAGSHIP PLATFORMS BUILT</h3>
+              <p class="impact-stat__context">Founder of NAKAMAKAI and RESET — two platforms built around community,
+                culture, connection and experiences.</p>
+            </article>
+
+            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 3;">
+              <p class="impact-stat__value" data-count-target="3" data-count-pad="2" data-count-suffix="">03</p>
+              <h3 class="impact-stat__label">MEDIA FEATURES · 2026</h3>
+              <p class="impact-stat__context">Featured in ETV Bharat, Deccan Chronicle and Siasat.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3. Featured In — Image-Ready Press Clippings -->
+        <div class="impact-press">
+          <div class="impact-press__header" data-impact-reveal>
+            <div class="impact-press__header-grid">
+              <div class="impact-press__label-col">
+                <span class="impact-label">Featured in</span>
+              </div>
+
+              <div class="impact-press__title-col">
+                <h3 class="impact-press__title">Selected press &amp; media coverage · 2026</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-press__grid">
+            <article id="press-etv-bharat" class="impact-press-card" data-impact-press style="--press-idx: 0;">
+              <header class="impact-press-card__meta">
+                <span class="impact-press-card__pub">
+                  <span class="impact-press-card__num">01</span>
+                  <span class="impact-press-card__sep" aria-hidden="true">·</span>
+                  <span class="impact-press-card__name">ETV Bharat</span>
+                </span>
+                <time class="impact-press-card__date">7 November 2026</time>
+              </header>
+
+              <figure class="impact-press-card__frame">
+                <img class="impact-press-card__img" src="/public/images/press/etv-bharat.jpg"
+                  data-replace-src="/public/images/press/etv-bharat.jpg"
+                  alt="ETV Bharat article clipping — How Hyderabad’s Shahista Fatima Is Encouraging People To Disconnect And Reconnect Through RESET"
+                  width="1024" height="934" loading="lazy">
+              </figure>
+
+              <div class="impact-press-card__body">
+                <h4 class="impact-press-card__headline">How Hyderabad’s Shahista Fatima Is Encouraging People To
+                  Disconnect And Reconnect Through RESET</h4>
+              </div>
+            </article>
+
+            <article id="press-deccan-chronicle" class="impact-press-card" data-impact-press style="--press-idx: 1;">
+              <header class="impact-press-card__meta">
+                <span class="impact-press-card__pub">
+                  <span class="impact-press-card__num">02</span>
+                  <span class="impact-press-card__sep" aria-hidden="true">·</span>
+                  <span class="impact-press-card__name">Deccan Chronicle</span>
+                </span>
+                <time class="impact-press-card__date">12 September 2026</time>
+              </header>
+
+              <figure class="impact-press-card__frame">
+                <img class="impact-press-card__img" src="/public/images/press/deccan-chronicle.jpg"
+                  data-replace-src="/public/images/press/deccan-chronicle.jpg"
+                  alt="Deccan Chronicle article clipping — The Great Phone Escape" width="1024" height="968"
+                  loading="lazy">
+              </figure>
+
+              <div class="impact-press-card__body">
+                <h4 class="impact-press-card__headline">The Great Phone Escape</h4>
+              </div>
+            </article>
+
+            <article id="press-siasat-daily" class="impact-press-card" data-impact-press style="--press-idx: 2;">
+              <header class="impact-press-card__meta">
+                <span class="impact-press-card__pub">
+                  <span class="impact-press-card__num">03</span>
+                  <span class="impact-press-card__sep" aria-hidden="true">·</span>
+                  <span class="impact-press-card__name">Siasat Daily</span>
+                </span>
+                <time class="impact-press-card__date">18 August 2026</time>
+              </header>
+
+              <figure class="impact-press-card__frame">
+                <img class="impact-press-card__img" src="/public/images/press/siasat-daily.jpg"
+                  data-replace-src="/public/images/press/siasat-daily.jpg"
+                  alt="Siasat Daily article clipping — RESET Hyderabad: Meet-up that wants you to put your phone away"
+                  width="1024" height="888" loading="lazy">
+              </figure>
+
+              <div class="impact-press-card__body">
+                <h4 class="impact-press-card__headline">RESET Hyderabad: Meet-up that wants you to put your phone away
+                </h4>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4. Closing Recognition Statement -->
+        <div class="impact-closing" data-impact-reveal>
+          <div class="impact-closing__grid">
+            <div class="impact-closing__label-col">
+              <span class="impact-label">Recognition</span>
+            </div>
+
+            <div class="impact-closing__content-col">
+              <p class="impact-closing__statement">
+                Recognised for ideas and initiatives that bring people together, build communities and rethink how we
+                connect.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: LET'S CONNECT -->
+      <section id="connect" tabindex="-1" class="connect-section" aria-labelledby="connect-main-heading">
+        <div class="connect-header" data-connect-reveal>
+          <div class="connect-header__grid">
+            <div class="connect-header__label-col">
+              <span class="connect-label">Contact</span>
+            </div>
+
+            <div class="connect-header__heading-col">
+              <h2 id="connect-main-heading" class="connect-heading">
+                Let's Connect
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        <dl class="connect-ledger" data-connect-reveal>
+          <div class="connect-row">
+            <dt class="connect-row__label">Based in</dt>
+            <dd class="connect-row__value">
+              <a class="connect-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Hyderabad%2C+Telangana%2C+India"
+                target="_blank" rel="noopener noreferrer">
+                <span class="connect-link__text">Hyderabad, Telangana, India</span>
+                <span class="connect-link__arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+
+          <div class="connect-row">
+            <dt class="connect-row__label">LinkedIn</dt>
+            <dd class="connect-row__value">
+              <a class="connect-link" href="https://www.linkedin.com/in/shahistafatima28" target="_blank"
+                rel="noopener noreferrer">
+                <span class="connect-link__text">linkedin.com/in/shahistafatima28</span>
+                <span class="connect-link__arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+
+          <div class="connect-row">
+            <dt class="connect-row__label">Contact</dt>
+            <dd class="connect-row__value">
+              <a class="connect-link connect-link--numeric" href="tel:+917816035758">
+                <span class="connect-link__text">+91 7816035758</span>
+              </a>
+            </dd>
+          </div>
+
+          <div class="connect-row">
+            <dt class="connect-row__label">Email</dt>
+            <dd class="connect-row__value connect-row__value--stack">
+              <a class="connect-link" href="mailto:office@houseofshari.com">
+                <span class="connect-link__text">office@houseofshari.com</span>
+              </a>
+              <a class="connect-link" href="mailto:Shahistafatima28@gmail.com">
+                <span class="connect-link__text">Shahistafatima28@gmail.com</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Prepared Section Anchor Slots for Future Website Sections -->
+      <div class="section-slots" data-future-sections>
+        <div id="work" class="section-slot" data-section-slot="work" aria-hidden="true"></div>
+        <div id="perspective" class="section-slot" data-section-slot="perspective" aria-hidden="true"></div>
+        <div id="experiences" class="section-slot" data-section-slot="experiences" aria-hidden="true"></div>
+        <div id="beyond-business" class="section-slot" data-section-slot="beyond-business" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__main">
+        <div class="site-footer__brand-col">
+          <a class="site-footer__brand" href="#top" aria-label="Shahista Fatima — Back to top">
+            <span class="site-footer__monogram">Sf</span>
+            <span class="site-footer__name">Shahista Fatima</span>
+          </a>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <ul class="site-footer__nav-list">
+            <li class="site-footer__nav-item">
+              <a class="site-footer__nav-link" href="#top">Home</a>
+            </li>
+            <li class="site-footer__nav-item">
+              <a class="site-footer__nav-link" href="#business-strategy">Business &amp; Strategy</a>
+            </li>
+            <li class="site-footer__nav-item">
+              <a class="site-footer__nav-link" href="#journey">The Journey</a>
+            </li>
+            <li class="site-footer__nav-item">
+              <a class="site-footer__nav-link" href="#ventures-experiences">Ventures</a>
+            </li>
+            <li class="site-footer__nav-item">
+              <a class="site-footer__nav-link" href="#impact">Impact</a>
+            </li>
+            <li class="site-footer__nav-item">
+              <a class="site-footer__nav-link" href="#connect">Connect</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__top-col">
+          <a class="site-footer__top-link" href="#top">
+            <span>Back to top</span>
+            <span class="site-footer__top-arrow" aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="site-footer__meta">
+        <p class="site-footer__copyright">© 2026 Shahista Fatima</p>
+        <p class="site-footer__note">Hyderabad, Telangana, India · Business · Strategy · Ventures · Experiences</p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

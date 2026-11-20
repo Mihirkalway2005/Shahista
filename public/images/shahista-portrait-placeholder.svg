@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 824" width="800" height="824" role="img" aria-label="Portrait of Shahista Fatima">
+  <defs>
+    <linearGradient id="studioWall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAE5D7" />
+      <stop offset="55%" stop-color="#DFD9C9" />
+      <stop offset="100%" stop-color="#CFC8B6" />
+    </linearGradient>
+    <linearGradient id="wallPillar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8C0AC" />
+      <stop offset="65%" stop-color="#E2DDD0" />
+      <stop offset="100%" stop-color="#BCB4A0" />
+    </linearGradient>
+    <radialGradient id="softLight" cx="62%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#F7F4EB" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#CFC8B6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Warm Sunlit Studio Wall Backdrop (Matching Screenshots 6-8) -->
+  <rect width="800" height="824" fill="url(#studioWall)" />
+  <rect width="800" height="824" fill="url(#softLight)" />
+
+  <!-- Left Architectural Molding Detail (Matching left edge of reference portrait) -->
+  <rect x="0" y="0" width="68" height="824" fill="url(#wallPillar)" opacity="0.7" />
+  <line x1="68" y1="0" x2="68" y2="824" stroke="#B5AD99" stroke-width="2" opacity="0.6" />
+
+  <!-- Subtle Editorial Portrait Silhouette Placeholder -->
+  <g opacity="0.82">
+    <text x="415" y="395" text-anchor="middle" fill="#18181B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'DM Sans', sans-serif" font-size="32" font-weight="500" letter-spacing="-1.2">Sf</text>
+    <text x="415" y="434" text-anchor="middle" fill="#3F3E3A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'DM Sans', sans-serif" font-size="13" font-weight="500" letter-spacing="2.8">SHAHISTA FATIMA.</text>
+    <text x="415" y="460" text-anchor="middle" fill="#6E6B62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.8">PORTRAIT PLACEHOLDER</text>
+  </g>
+</svg>

@@ -1,0 +1,331 @@
+/* ---------------------------------------------------------
+   1. Top Hero Header (Screenshot 10: 'Sf' left, links + bordered CTA right)
+   --------------------------------------------------------- */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: clamp(1.35rem, 2.2vw, 2rem) var(--gutter-x);
+  transition: opacity 320ms var(--ease-out-expo),
+              transform 320ms var(--ease-out-expo);
+}
+
+.site-header.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__monogram {
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 1.9vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: opacity 220ms ease, color 280ms ease;
+}
+
+.site-header__monogram:hover {
+  opacity: 0.78;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.site-nav__link {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--text-strong);
+  transition: opacity 220ms ease, color 280ms ease;
+}
+
+.site-nav__link:hover {
+  opacity: 0.68;
+}
+
+.site-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--border-button);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  background: var(--surface-tint);
+  transition: background-color 240ms ease,
+              color 240ms ease,
+              border-color 240ms ease;
+}
+
+.site-nav__cta:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-canvas);
+  border-color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------
+   Theme Toggle Control (Light / Dark Override)
+   --------------------------------------------------------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-tint);
+  color: var(--text-strong);
+  transition: border-color 240ms var(--ease-out-expo),
+              background-color 240ms var(--ease-out-expo),
+              color 240ms var(--ease-out-expo);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--surface-tint-hover);
+  color: var(--text-primary);
+}
+
+.theme-toggle--pill {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 6px;
+  border-color: var(--border-subtle);
+}
+
+.theme-toggle__option {
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.theme-toggle__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  display: block;
+}
+
+.theme-toggle--pill .theme-toggle__icon {
+  inline-size: 0.9375rem;
+  block-size: 0.9375rem;
+}
+
+/* Default (resolved light): offer switch to dark */
+.theme-toggle__option--to-light {
+  display: none;
+}
+
+.theme-toggle__option--to-dark {
+  display: inline-flex;
+}
+
+/* System dark (unless pinned to light): offer switch to light */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__option--to-light {
+    display: inline-flex;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__option--to-dark {
+    display: none;
+  }
+}
+
+/* Explicitly pinned to dark: offer switch to light */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__option--to-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__option--to-dark {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   2. Floating Sticky Glass Pill Navbar on Scroll (Screenshots 6, 7, 8)
+   --------------------------------------------------------- */
+.floating-pill-nav {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, -18px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+  padding: 0.42rem 0.48rem 0.42rem 1.15rem;
+  background: var(--bg-pill);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-faint);
+  border-radius: 10px;
+  box-shadow: 0 14px 40px var(--pill-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 340ms var(--ease-out-expo),
+              transform 340ms var(--ease-out-expo),
+              background-color 280ms ease,
+              border-color 280ms ease;
+  white-space: nowrap;
+}
+
+.floating-pill-nav.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.floating-pill-nav__brand {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.floating-pill-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 1.75vw, 1.65rem);
+}
+
+.floating-pill-nav__link {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--text-nav);
+  transition: color 200ms ease;
+}
+
+.floating-pill-nav__link:hover {
+  color: var(--text-primary);
+}
+
+.floating-pill-nav__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.floating-pill-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.95rem;
+  background-color: var(--pill-cta-bg);
+  color: var(--pill-cta-text);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  transition: background-color 200ms ease,
+              color 200ms ease,
+              transform 200ms ease;
+}
+
+.floating-pill-nav__cta:hover {
+  background-color: var(--pill-cta-hover);
+}
+
+/* Mobile Header Actions & Menu Trigger */
+.site-header__mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border-button);
+}
+
+.mobile-nav-sheet {
+  display: none;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: var(--bg-sheet);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+}
+
+.mobile-nav-sheet[data-open="true"] {
+  display: block;
+}
+
+.mobile-nav-sheet__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav-sheet__item {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mobile-nav-sheet__item:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-sheet__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.85rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+@media (max-width: 767px) {
+  .site-nav {
+    display: none;
+  }
+
+  .site-header__mobile-actions {
+    display: inline-flex;
+  }
+
+  .floating-pill-nav {
+    top: 0.85rem;
+    padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+    gap: 0.65rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .floating-pill-nav__brand,
+  .floating-pill-nav__link,
+  .floating-pill-nav__cta {
+    font-size: 0.8125rem;
+  }
+
+  .theme-toggle--pill {
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+  }
+}
