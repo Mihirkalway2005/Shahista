@@ -295,10 +295,13 @@
   object-fit: cover;
   display: block;
   transition: transform 820ms var(--ease-out-expo),
+              opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
               filter 280ms ease;
 }
 
 .venture-card__img--logo {
+  position: relative;
+  z-index: 1;
   width: auto;
   height: auto;
   max-width: 100%;
@@ -329,9 +332,69 @@
   filter: invert(1);
 }
 
+/* Logo-to-Photo Understated Crossfade Stage */
+.venture-card__media[data-venture-photos] {
+  z-index: 3;
+  cursor: pointer;
+}
+
+.venture-card__media[data-venture-photos].is-photo-active .venture-card__img--logo {
+  opacity: 0;
+  transition-duration: 420ms;
+}
+
+.venture-card__media[data-venture-photos]:not(.is-photo-active) .venture-card__img--logo {
+  opacity: 1;
+  transition-duration: 350ms;
+}
+
+.venture-card__photo-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.venture-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-pos, center);
+  display: block;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.venture-card__photo.is-under {
+  opacity: 1;
+  z-index: 1;
+  transition: none;
+}
+
+.venture-card__photo.is-active {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.venture-card__photo.is-active.is-entering-from-logo {
+  transition-duration: 420ms;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .venture-card:has(a.card-link:hover) .venture-card__img {
+  .venture-card:has(a.card-link:hover) .venture-card__media:not([data-venture-photos]) .venture-card__img {
     transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venture-card__media[data-venture-photos] .venture-card__img--logo,
+  .venture-card__photo {
+    transition-duration: 180ms;
   }
 }
 

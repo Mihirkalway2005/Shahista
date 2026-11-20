@@ -239,6 +239,11 @@ export const shahistaContent = {
         width: 400,
         height: 400,
         alt: 'House of SHARI — Brand logo',
+        photos: [
+          { src: '/public/images/ventures/photos/house-of-shari-01.jpg', position: 'center 74%' },
+          { src: '/public/images/ventures/photos/house-of-shari-02.jpg', position: 'center 62%' },
+          { src: '/public/images/ventures/photos/house-of-shari-03.jpg', position: 'center 72%' }
+        ],
         metadata: [
           { label: 'Structure', value: 'Parent venture for curated events' },
           { label: 'Focus', value: 'Conceptualisation & experience curation' }
@@ -256,6 +261,11 @@ export const shahistaContent = {
         width: 1024,
         height: 361,
         alt: 'NAKAMAKAI — Brand logo',
+        photos: [
+          { src: '/public/images/ventures/photos/nakamakai-01.jpg', position: 'center 22%' },
+          { src: '/public/images/ventures/photos/nakamakai-02.jpg', position: 'center 45%' },
+          { src: '/public/images/ventures/photos/nakamakai-03.jpg', position: 'center 55%' }
+        ],
         metadata: [
           { label: 'Location', value: 'Hyderabad' },
           { label: 'Cadence', value: 'Events roughly every two months' }
@@ -273,9 +283,36 @@ export const shahistaContent = {
         width: 1024,
         height: 166,
         alt: 'RESET — Brand logo',
+        photos: [
+          { src: '/public/images/ventures/photos/reset-01.jpg', position: 'center 68%' },
+          { src: '/public/images/ventures/photos/reset-02.jpg', position: 'center 82%' },
+          { src: '/public/images/ventures/photos/reset-03.jpg', position: 'center 35%' }
+        ],
         metadata: [
           { label: 'Launched', value: 'August 2026 · Runs every two weeks' },
           { label: 'Traction', value: 'Began with 15 planned participants; grew to a waiting list' }
+        ]
+      },
+      {
+        id: 'yes-day',
+        number: '04',
+        name: 'YES DAY',
+        category: 'Childhood · Play · Family Experiences',
+        description:
+          'A proprietary flagship event by House of SHARI where children aged 2–12 and their families come together for play, creativity, discovery and connection — a place where kids can simply be kids.',
+        image: '/public/images/ventures/yes-day.png',
+        replaceImage: '/public/images/ventures/yes-day.png',
+        width: 562,
+        height: 455,
+        alt: 'YES DAY — Brand logo',
+        photos: [
+          { src: '/public/images/ventures/photos/yes-day-01.svg', position: 'center center' },
+          { src: '/public/images/ventures/photos/yes-day-02.svg', position: 'center center' },
+          { src: '/public/images/ventures/photos/yes-day-03.svg', position: 'center center' }
+        ],
+        metadata: [
+          { label: 'Brand', value: 'House of SHARI · Proprietary flagship event' },
+          { label: 'Audience', value: 'Children aged 2–12 & families' }
         ]
       }
     ],

@@ -583,20 +583,230 @@ function initJourneySection() {
 
 function initVenturesSection() {
   const revealEls = document.querySelectorAll('[data-ventures-reveal], [data-venture-card]');
-  if (revealEls.length === 0) return;
+  if (revealEls.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  const photoContainers = Array.from(document.querySelectorAll('[data-venture-photos]'));
+  if (photoContainers.length === 0) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const CROSSFADE_MS = 460;
+  const DISPLAY_DWELL_MS = 1200;
+  const STEP_INTERVAL_MS = DISPLAY_DWELL_MS + CROSSFADE_MS;
+
+  const controllers = [];
+
+  const ensureLoaded = (img) => {
+    if (!img) return Promise.resolve(false);
+    const dataSrc = img.getAttribute('data-src');
+    if (dataSrc && !img.getAttribute('src')) {
+      img.setAttribute('src', dataSrc);
+    }
+
+    if (img.complete && img.naturalWidth > 0) {
+      return Promise.resolve(true);
+    }
+
+    if (typeof img.decode === 'function') {
+      return img
+        .decode()
+        .then(() => true)
+        .catch(() => img.complete && img.naturalWidth > 0);
+    }
+
+    return new Promise((resolve) => {
+      const onDone = () => {
+        img.removeEventListener('load', onDone);
+        img.removeEventListener('error', onDone);
+        resolve(img.naturalWidth > 0);
+      };
+      img.addEventListener('load', onDone, { once: true });
+      img.addEventListener('error', onDone, { once: true });
+    });
+  };
+
+  photoContainers.forEach((mediaEl) => {
+    const photos = Array.from(mediaEl.querySelectorAll('[data-venture-photo]'));
+    if (photos.length === 0) return;
+
+    const card = mediaEl.closest('.venture-card');
+    const cardLink = card ? card.querySelector('a.card-link') : null;
+
+    let isActive = false;
+    let activeIndex = -1;
+    let sessionToken = 0;
+    let cycleTimer = null;
+    let settleTimer = null;
+    let lastPointerType = 'mouse';
+
+    const clearTimers = () => {
+      if (cycleTimer !== null) {
+        clearTimeout(cycleTimer);
+        cycleTimer = null;
+      }
+      if (settleTimer !== null) {
+        clearTimeout(settleTimer);
+        settleTimer = null;
+      }
+    };
+
+    const showPhoto = (nextIndex, fromLogo) => {
+      const prevIndex = activeIndex;
+      activeIndex = nextIndex;
+
+      photos.forEach((img, idx) => {
+        if (idx !== prevIndex && idx !== nextIndex) {
+          img.classList.remove('is-active', 'is-under', 'is-entering-from-logo');
         }
       });
-    },
-    { threshold: 0.14 }
-  );
 
-  revealEls.forEach((el) => observer.observe(el));
+      if (!fromLogo && prevIndex >= 0 && prevIndex !== nextIndex) {
+        const prevImg = photos[prevIndex];
+        prevImg.classList.remove('is-active', 'is-entering-from-logo');
+        prevImg.classList.add('is-under');
+
+        settleTimer = setTimeout(() => {
+          prevImg.classList.remove('is-under');
+          settleTimer = null;
+        }, CROSSFADE_MS + 60);
+      }
+
+      const nextImg = photos[nextIndex];
+      nextImg.classList.remove('is-under');
+      nextImg.classList.toggle('is-entering-from-logo', fromLogo);
+      // Ensure clean paint frame before opacity fade-in
+      void nextImg.offsetWidth;
+      nextImg.classList.add('is-active');
+    };
+
+    const scheduleNext = (token) => {
+      if (prefersReducedMotion.matches || photos.length < 2) return;
+
+      cycleTimer = setTimeout(async () => {
+        if (!isActive || token !== sessionToken) return;
+        const nextIndex = (activeIndex + 1) % photos.length;
+        const ready = await ensureLoaded(photos[nextIndex]);
+        if (!isActive || token !== sessionToken) return;
+        if (ready) {
+          showPhoto(nextIndex, false);
+        }
+        scheduleNext(token);
+      }, STEP_INTERVAL_MS);
+    };
+
+    const deactivate = () => {
+      if (!isActive && activeIndex === -1) return;
+      isActive = false;
+      sessionToken += 1;
+      clearTimers();
+      activeIndex = -1;
+      mediaEl.classList.remove('is-photo-active');
+      photos.forEach((img) => {
+        img.classList.remove('is-active', 'is-under', 'is-entering-from-logo');
+      });
+    };
+
+    const activate = async () => {
+      if (isActive) return;
+      isActive = true;
+      const token = ++sessionToken;
+      clearTimers();
+
+      // Keep original logo visible until Photo 01 is decoded & ready
+      const firstReady = await ensureLoaded(photos[0]);
+      if (!isActive || token !== sessionToken || !firstReady) return;
+
+      mediaEl.classList.add('is-photo-active');
+      showPhoto(0, true);
+
+      // Silently preload remaining photos for this venture only
+      for (let i = 1; i < photos.length; i++) {
+        ensureLoaded(photos[i]);
+      }
+
+      scheduleNext(token);
+    };
+
+    const controller = {
+      mediaEl,
+      isActive: () => isActive,
+      activate,
+      deactivate
+    };
+    controllers.push(controller);
+
+    // Desktop mouse / trackpad hover on the venture logo area
+    mediaEl.addEventListener('pointerenter', (event) => {
+      lastPointerType = event.pointerType || 'mouse';
+      if (lastPointerType === 'touch') return;
+      activate();
+    });
+
+    mediaEl.addEventListener('pointerleave', (event) => {
+      if ((event.pointerType || lastPointerType) === 'touch') return;
+      deactivate();
+    });
+
+    // Touch & click handling: first tap on touch reveals photos without accidental navigation;
+    // clicking on desktop or tapping an already-active touch venture preserves card link navigation
+    mediaEl.addEventListener('pointerdown', (event) => {
+      lastPointerType = event.pointerType || 'mouse';
+    });
+
+    mediaEl.addEventListener('click', (event) => {
+      if (lastPointerType === 'touch') {
+        if (!isActive) {
+          event.preventDefault();
+          event.stopPropagation();
+          controllers.forEach((ctrl) => {
+            if (ctrl !== controller) ctrl.deactivate();
+          });
+          activate();
+          return;
+        }
+      }
+
+      if (cardLink) {
+        cardLink.click();
+      }
+    });
+
+    // Stop cycling immediately if reduced-motion preference is turned on mid-session
+    prefersReducedMotion.addEventListener('change', (e) => {
+      if (e.matches) {
+        clearTimers();
+      } else if (isActive) {
+        scheduleNext(sessionToken);
+      }
+    });
+  });
+
+  // Tapping outside an active venture on touch restores its original logo
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch') return;
+    controllers.forEach((ctrl) => {
+      if (ctrl.isActive() && !ctrl.mediaEl.contains(event.target)) {
+        ctrl.deactivate();
+      }
+    });
+  });
+
+  // Clean up timers if page is hidden or unloaded
+  window.addEventListener('pagehide', () => {
+    controllers.forEach((ctrl) => ctrl.deactivate());
+  });
 }
 
 function initImpactSection() {

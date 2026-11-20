@@ -13,6 +13,26 @@ export function renderVentures(content) {
         )
         .join('');
 
+      const hasPhotos = Array.isArray(v.photos) && v.photos.length > 0;
+      const photoStageHtml = hasPhotos
+        ? `
+            <div class="venture-card__photo-stage" aria-hidden="true">
+              ${v.photos
+                .map(
+                  (photo, idx) => `
+              <img
+                class="venture-card__photo"
+                data-venture-photo="${idx}"
+                data-src="${photo.src}"
+                alt=""
+                decoding="async"
+                style="--photo-pos: ${photo.position};"
+              >`
+                )
+                .join('')}
+            </div>`
+        : '';
+
       return `
         <article
           id="venture-${v.id}"
@@ -46,7 +66,7 @@ export function renderVentures(content) {
             </div>
           </div>
 
-          <div class="venture-card__media venture-card__media--logo venture-card__media--${v.id}">
+          <div class="venture-card__media venture-card__media--logo venture-card__media--${v.id}"${hasPhotos ? ` data-venture-photos="${v.id}"` : ''}>
             <img
               class="venture-card__img venture-card__img--logo venture-card__img--${v.id}"
               src="${v.image}"
@@ -55,7 +75,7 @@ export function renderVentures(content) {
               width="${v.width}"
               height="${v.height}"
               loading="lazy"
-            >
+            >${photoStageHtml}
           </div>
         </article>`;
     })
