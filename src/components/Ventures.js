@@ -33,6 +33,33 @@ export function renderVentures(content) {
             </div>`
         : '';
 
+      const hasLinks = Array.isArray(v.links) && v.links.length > 0;
+      const primaryLinkAttrs = hasLinks
+        ? `href="${v.links[0].href}" target="_blank" rel="noopener noreferrer"`
+        : `href="#venture-${v.id}"`;
+
+      const footerActionsHtml = hasLinks
+        ? v.links
+            .map(
+              (link) => `
+                <a
+                  class="venture-card__btn"
+                  href="${link.href}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="${link.ariaLabel}"
+                >
+                  <span>${link.label}</span>
+                  <span class="venture-card__btn-arrow" aria-hidden="true">↗</span>
+                </a>`
+            )
+            .join('')
+        : `
+                <span class="venture-card__action">
+                  <span>View</span>
+                  <span class="venture-card__arrow" aria-hidden="true">→</span>
+                </span>`;
+
       return `
         <article
           id="venture-${v.id}"
@@ -47,7 +74,7 @@ export function renderVentures(content) {
                 <span class="venture-card__category">${v.category}</span>
               </div>
               <h3 class="venture-card__title">
-                <a class="card-link" href="#venture-${v.id}">${v.name}</a>
+                <a class="card-link" ${primaryLinkAttrs}>${v.name}</a>
               </h3>
               <p class="venture-card__description">${v.description}</p>
             </header>
@@ -58,10 +85,7 @@ export function renderVentures(content) {
               </dl>
 
               <footer class="venture-card__footer">
-                <span class="venture-card__action">
-                  <span>View</span>
-                  <span class="venture-card__arrow" aria-hidden="true">→</span>
-                </span>
+                ${footerActionsHtml}
               </footer>
             </div>
           </div>

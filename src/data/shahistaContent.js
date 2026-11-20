@@ -244,6 +244,13 @@ export const shahistaContent = {
           { src: '/public/images/ventures/photos/house-of-shari-02.jpg', position: 'center 62%' },
           { src: '/public/images/ventures/photos/house-of-shari-03.jpg', position: 'center 72%' }
         ],
+        links: [
+          {
+            label: 'LinkedIn',
+            href: 'https://www.linkedin.com/company/house-of-shari/home/',
+            ariaLabel: 'House of SHARI on LinkedIn'
+          }
+        ],
         metadata: [
           { label: 'Structure', value: 'Parent venture for curated events' },
           { label: 'Focus', value: 'Conceptualisation & experience curation' }
@@ -265,6 +272,13 @@ export const shahistaContent = {
           { src: '/public/images/ventures/photos/nakamakai-01.jpg', position: 'center 22%' },
           { src: '/public/images/ventures/photos/nakamakai-02.jpg', position: 'center 45%' },
           { src: '/public/images/ventures/photos/nakamakai-03.jpg', position: 'center 55%' }
+        ],
+        links: [
+          {
+            label: 'Website',
+            href: 'https://www.nakamakai.in',
+            ariaLabel: 'Visit NAKAMAKAI website'
+          }
         ],
         metadata: [
           { label: 'Location', value: 'Hyderabad' },
@@ -288,6 +302,18 @@ export const shahistaContent = {
           { src: '/public/images/ventures/photos/reset-02.jpg', position: 'center 82%' },
           { src: '/public/images/ventures/photos/reset-03.jpg', position: 'center 35%' }
         ],
+        links: [
+          {
+            label: 'Instagram',
+            href: 'https://www.instagram.com/restisreset/',
+            ariaLabel: 'RESET on Instagram'
+          },
+          {
+            label: 'LinkedIn',
+            href: 'https://www.linkedin.com/company/restisreset/home/',
+            ariaLabel: 'RESET on LinkedIn'
+          }
+        ],
         metadata: [
           { label: 'Launched', value: 'August 2026 · Runs every two weeks' },
           { label: 'Traction', value: 'Began with 15 planned participants; grew to a waiting list' }
@@ -310,6 +336,7 @@ export const shahistaContent = {
           { src: '/public/images/ventures/photos/yes-day-02.svg', position: 'center center' },
           { src: '/public/images/ventures/photos/yes-day-03.svg', position: 'center center' }
         ],
+        links: [],
         metadata: [
           { label: 'Brand', value: 'House of SHARI · Proprietary flagship event' },
           { label: 'Audience', value: 'Children aged 2–12 & families' }
@@ -391,7 +418,7 @@ export const shahistaContent = {
           width: 1024,
           height: 934,
           alt: 'ETV Bharat article clipping — How Hyderabad’s Shahista Fatima Is Encouraging People To Disconnect And Reconnect Through RESET',
-          url: null
+          url: 'https://www.etvbharat.com/en/lifestyle/reset-from-house-of-shari-shahista-fatima-enn26110705548'
         },
         {
           id: 'deccan-chronicle',
@@ -404,7 +431,7 @@ export const shahistaContent = {
           width: 1024,
           height: 968,
           alt: 'Deccan Chronicle article clipping — The Great Phone Escape',
-          url: null
+          url: 'https://www.deccanchronicle.com/tabloid/hyderabad-chronicle/the-great-phone-escape-1987009'
         },
         {
           id: 'siasat-daily',
@@ -417,7 +444,7 @@ export const shahistaContent = {
           width: 1024,
           height: 888,
           alt: 'Siasat Daily article clipping — RESET Hyderabad: Meet-up that wants you to put your phone away',
-          url: null
+          url: 'https://www.siasat.com/reset-hyderabad-meet-up-that-wants-you-to-put-your-phone-away-3521070/'
         }
       ]
     },
