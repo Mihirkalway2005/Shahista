@@ -91,55 +91,62 @@ export function initShaderBackground() {
       float wave2 = cos(sampleY * 11.2 - sampleX * 4.2 + t * 0.55);
       float combinedWave = wave1 * 0.68 + wave2 * 0.32;
 
-      // Left-side warm palette: Deep Obsidian -> Rich Crimson Red -> Burnt Orange -> Warm Gold
-      vec3 leftDark    = vec3(0.03, 0.006, 0.008);
-      vec3 leftCrimson = vec3(0.58, 0.04, 0.015);
-      vec3 leftOrange  = vec3(0.92, 0.28, 0.04);
-      vec3 leftAmber   = vec3(1.0, 0.68, 0.18);
-
+      // Shared optical wave & flute masks (used by both dark gold chrome & light silver chrome)
       float warmPhase = smoothstep(-0.85, 0.92, combinedWave);
-      vec3 warmCol = mix(leftDark, leftCrimson, smoothstep(0.0, 0.42, warmPhase));
-      warmCol = mix(warmCol, leftOrange, smoothstep(0.35, 0.78, warmPhase));
-      warmCol = mix(warmCol, leftAmber, pow(warmPhase, 3.2) * 0.88);
-
-      // Right-side prismatic thin-film dispersion palette:
-      // Deep Violet/Obsidian -> Crimson/Orange -> Icy Cyan -> Pearl Gold
-      vec3 iridA = vec3(0.46, 0.36, 0.42);
-      vec3 iridB = vec3(0.54, 0.48, 0.46);
-      vec3 iridC = vec3(1.0, 1.0, 1.0);
-      vec3 iridD = vec3(0.00, 0.18, 0.38); // Shifts R/G/B phases for cyan-amber-violet iridescence
-
-      float chromaPhase = sampleY * 0.92 + combinedWave * 0.28 + fluteLocal * 0.16;
-      vec3 iridCol = cosinePalette(chromaPhase, iridA, iridB, iridC, iridD);
-
-      // Enhance the signature icy cyan & bright pearl highlights in the right-side flutes
       float cyanMask = smoothstep(0.35, 0.92, sin(sampleY * 6.4 + fluteLocal * 1.4));
       float darkRing = smoothstep(-0.92, -0.35, cos(sampleY * 12.5 + colSeed * 2.0));
-      iridCol = mix(iridCol, vec3(0.68, 0.95, 0.98), cyanMask * 0.62);
-      iridCol = mix(iridCol, vec3(1.0, 0.72, 0.28), (1.0 - cyanMask) * warmPhase * 0.55);
-      iridCol *= (0.18 + 0.82 * darkRing); // Crisp dark metallic U-loop bands
-
-      // Smooth horizontal transition from warm crimson left to prismatic right
       float rightBlend = smoothstep(0.36, 0.72, uv.x + 0.06 * sin(uv.y * 3.0));
-      vec3 col = mix(warmCol, iridCol, rightBlend);
+      float monoWave = smoothstep(-0.60, 0.85, sin(sampleY * 6.0 - fluteLocal * 1.2 + colSeed));
 
-      // Cylindrical vertical rib shading (darkened flute edges + glossy center cylinder highlight)
-      float ribEdgeShadow = smoothstep(1.0, 0.18, abs(fluteLocal));
-      float ribVolume = 0.22 + 0.78 * pow(cylinderZ, 0.85) * ribEdgeShadow;
+      // Dark-mode sculpted liquid gold chrome & jet-obsidian fluted glass
+      vec3 chromeBlack     = vec3(0.016, 0.014, 0.014);
+      vec3 chromeUmber     = vec3(0.240, 0.165, 0.055);
+      vec3 chromeGold      = vec3(0.880, 0.675, 0.255);
+      vec3 chromeChampagne = vec3(1.000, 0.895, 0.560);
+      vec3 chromeMirror    = vec3(1.000, 0.975, 0.865);
+
+      // Sharp metallic S-curve reflection band (creates real polished-chrome contrast, not muddy brown)
+      float metalBand = smoothstep(-0.65, 0.75, sin(sampleY * 5.2 + cos(sampleX * 5.8 - t * 0.6) * 0.9));
+      float chromeRidge = pow(max(0.0, sin(sampleY * 8.6 + fluteLocal * 1.45 + colSeed * 1.3)), 2.2);
+      float darkGroove = smoothstep(-0.96, -0.22, cos(sampleY * 10.5 + colSeed * 1.8));
+
+      // Left side: broad liquid champagne-gold chrome ribbons over jet obsidian
+      vec3 goldLeft = mix(chromeBlack, chromeUmber, smoothstep(0.08, 0.34, warmPhase));
+      goldLeft = mix(goldLeft, chromeGold, smoothstep(0.28, 0.62, warmPhase));
+      goldLeft = mix(goldLeft, chromeChampagne, smoothstep(0.58, 0.86, warmPhase));
+      goldLeft = mix(goldLeft, chromeMirror, pow(warmPhase, 3.8) * 0.82);
+
+      // Right side: crisp nested liquid-gold U-arch mirror reflections & jet-black chrome valleys
+      vec3 goldRight = mix(chromeBlack, chromeUmber, smoothstep(0.10, 0.45, metalBand) * 0.75);
+      goldRight = mix(goldRight, chromeGold, smoothstep(0.32, 0.72, max(cyanMask, metalBand)));
+      goldRight = mix(goldRight, chromeChampagne, chromeRidge * 0.88);
+      goldRight = mix(goldRight, chromeMirror, pow(chromeRidge * cyanMask, 1.6) * 0.78);
+      goldRight *= (0.14 + 0.86 * darkGroove);
+
+      vec3 col = mix(goldLeft, goldRight, rightBlend);
+
+      // Cylindrical vertical rib shading + anisotropic dual-edge chrome reflection
+      float ribEdgeShadow = smoothstep(1.0, 0.14, abs(fluteLocal));
+      float ribVolume = 0.16 + 0.84 * pow(cylinderZ, 0.78) * ribEdgeShadow;
       col *= ribVolume;
 
-      // Specular glass highlight along each vertical flute
-      float specular = pow(max(0.0, cylinderZ - abs(fluteLocal + 0.18) * 0.6), 7.0);
-      vec3 specTint = mix(vec3(1.0, 0.52, 0.18), vec3(0.88, 0.97, 1.0), rightBlend);
-      col += specTint * specular * 0.42 * smoothstep(0.15, 0.9, uv.y);
+      // Secondary warm gold Fresnel rim on the opposite flute slope for real 3D chrome depth
+      float rimGold = pow(max(0.0, 1.0 - cylinderZ), 2.4) * smoothstep(1.0, 0.62, abs(fluteLocal));
+      col += chromeGold * rimGold * 0.42 * (0.35 + 0.65 * warmPhase);
 
-      // Filmic tone mapping
-      col = acesFilm(col * 1.22);
+      // Razor-crisp mirror champagne-white specular ribbon along each cylindrical flute
+      float specular = pow(max(0.0, cylinderZ - abs(fluteLocal + 0.17) * 0.56), 5.8);
+      float microSpec = pow(max(0.0, cylinderZ - abs(fluteLocal - 0.28) * 0.65), 11.0);
+      col += chromeMirror * specular * 0.68 * smoothstep(0.12, 0.92, uv.y);
+      col += chromeChampagne * microSpec * 0.34 * smoothstep(0.16, 0.95, uv.y);
 
-      // Smooth bottom & top vignette into #0B0B0E (matching Screenshot 10)
+      // Filmic tone mapping preserving crisp gold saturation and bright chrome peaks
+      col = acesFilm(col * 1.12);
+
+      // Smooth bottom & subtle top vignette into #0B0B0E
       vec3 bgDark = vec3(0.043, 0.043, 0.055);
-      float bottomVignette = smoothstep(0.01, 0.35, uv.y);
-      float topVignette = 1.0 - smoothstep(0.91, 1.0, uv.y) * 0.22;
+      float bottomVignette = smoothstep(0.02, 0.38, uv.y);
+      float topVignette = 1.0 - smoothstep(0.92, 1.0, uv.y) * 0.16;
       vec3 darkCol = mix(bgDark, col * topVignette, bottomVignette);
 
       // Light-mode pure monochrome silver & smoked quartz fluted glass over #F8F8FA
@@ -157,7 +164,6 @@ export function initShaderBackground() {
       monoLeft = mix(monoLeft, monoSmoked, pow(warmPhase, 2.6) * 0.56);
 
       // Right side: crisp nested chrome U-arch reflections & frosted glass bands
-      float monoWave = smoothstep(-0.60, 0.85, sin(sampleY * 6.0 - fluteLocal * 1.2 + colSeed));
       vec3 monoRight = mix(monoHighlight, monoSilver, cyanMask * 0.84);
       monoRight = mix(monoRight, monoQuartz, monoWave * (1.0 - cyanMask) * 0.78);
       monoRight = mix(monoRight, monoSmoked, (1.0 - darkRing) * 0.46);
