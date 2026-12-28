@@ -19,9 +19,16 @@ export function renderImpactRecognition(content) {
 
   const mediaHtml = ir.media.items
     .map((item, idx) => {
-      const headlineInner = item.url
-        ? `<a class="impact-press-card__link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.headline}<span class="impact-press-card__arrow" aria-hidden="true"> ↗</span></a>`
+      const headlineText = item.headlineLang
+        ? `<span lang="${item.headlineLang}">${item.headline}</span>`
         : item.headline;
+      const headlineInner = item.url
+        ? `<a class="impact-press-card__link" href="${item.url}" target="_blank" rel="noopener noreferrer">${headlineText}<span class="impact-press-card__arrow" aria-hidden="true"> ↗</span></a>`
+        : headlineText;
+      const translationHtml = item.translation
+        ? `
+              <p class="impact-press-card__translation">${item.translation}</p>`
+        : '';
 
       return `
           <article
@@ -32,8 +39,6 @@ export function renderImpactRecognition(content) {
           >
             <header class="impact-press-card__meta">
               <span class="impact-press-card__pub">
-                <span class="impact-press-card__num">${item.number}</span>
-                <span class="impact-press-card__sep" aria-hidden="true">·</span>
                 <span class="impact-press-card__name">${item.publication}</span>
               </span>
               <time class="impact-press-card__date">${item.date}</time>
@@ -52,7 +57,7 @@ export function renderImpactRecognition(content) {
             </figure>
 
             <div class="impact-press-card__body">
-              <h4 class="impact-press-card__headline">${headlineInner}</h4>
+              <h4 class="impact-press-card__headline">${headlineInner}</h4>${translationHtml}
             </div>
           </article>`;
     })

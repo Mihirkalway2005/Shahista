@@ -10,7 +10,8 @@ export const shahistaContent = {
   navigation: [
     { id: '01', label: 'Work', href: '#business-strategy' },
     { id: '02', label: 'Approach', href: '#journey' },
-    { id: '03', label: "Let's Connect", href: '#connect' }
+    { id: '03', label: 'Events', href: '#events' },
+    { id: '04', label: "Let's Connect", href: '#connect' }
   ],
   heroHeadline:
     'I build businesses, relationships and experiences that move people forward.',
@@ -221,6 +222,31 @@ export const shahistaContent = {
       line3: 'And every experience changed the way I build what comes next.'
     }
   },
+  events: {
+    label: 'Event consulting, end to end',
+    heading: 'Made for everyone in the room. Felt by each one.',
+    supporting:
+      "In 15 years and more than 800 events, I've learned how to build an event, and how not to. I take yours from first conversation to final guest, with quality leading every decision.",
+    stages: [
+      {
+        title: 'Consult',
+        copy: "We work out what the event is for, who it's for and what it needs."
+      },
+      {
+        title: 'Conceptualise',
+        copy: "We shape the idea you've only imagined into something we can build."
+      },
+      {
+        title: 'Curate',
+        copy: 'We choose the people, spaces and details with each guest in mind.'
+      },
+      {
+        title: 'Execute',
+        copy: 'We run it end to end, so every guest leaves feeling it was created for them.'
+      }
+    ],
+    cta: { label: 'Plan an event with me', href: '#connect' }
+  },
   venturesInitiatives: {
     label: 'Ventures & Initiatives',
     heading: "Things I've built, shaped & brought to life.",
@@ -359,8 +385,18 @@ export const shahistaContent = {
     heading: 'Numbers and recognition behind the work.',
     stats: [
       {
-        id: 'ecosystem-years',
+        id: 'events',
         number: '01',
+        value: '800+',
+        countTo: 800,
+        pad: 0,
+        suffix: '+',
+        label: 'EVENTS IN 15 YEARS',
+        context: 'Part of more than 800 events in some capacity, from first idea to final guest.'
+      },
+      {
+        id: 'ecosystem-years',
+        number: '02',
         value: '10+',
         countTo: 10,
         pad: 0,
@@ -371,7 +407,7 @@ export const shahistaContent = {
       },
       {
         id: 'startups-trained',
-        number: '02',
+        number: '03',
         value: '50+',
         countTo: 50,
         pad: 0,
@@ -382,7 +418,7 @@ export const shahistaContent = {
       },
       {
         id: 'flagship-platforms',
-        number: '03',
+        number: '04',
         value: '02',
         countTo: 2,
         pad: 2,
@@ -390,25 +426,28 @@ export const shahistaContent = {
         label: 'FLAGSHIP PLATFORMS BUILT',
         context:
           'Founder of NAKAMAKAI and RESET — two platforms built around community, culture, connection and experiences.'
-      },
-      {
-        id: 'media-features',
-        number: '04',
-        value: '03',
-        countTo: 3,
-        pad: 2,
-        suffix: '',
-        label: 'MEDIA FEATURES · 2026',
-        context: 'Featured in ETV Bharat, Deccan Chronicle and Siasat.'
       }
     ],
     media: {
       label: 'Featured in',
-      subtitle: 'Selected press & media coverage · 2026',
+      subtitle: 'Media coverage in national and local news for the work we do.',
       items: [
         {
+          id: 'andhra-jyothy',
+          publication: 'Andhra Jyothy',
+          headline: 'స్మార్ట్ బోనులోంచి.. ఆఫ్‌లైన్‌లోకి..',
+          headlineLang: 'te',
+          translation: 'Out of the smart cage, into offline',
+          date: '21 December 2026',
+          image: '/public/images/press/andhra-jyothy.jpg',
+          replaceImage: '/public/images/press/andhra-jyothy.jpg',
+          width: 1581,
+          height: 1110,
+          alt: 'Andhra Jyothy newspaper clipping in Telugu — Out of the smart cage, into offline, featuring Shahista Fatima and RESET',
+          url: 'https://epaper.andhrajyothy.com/article/2112a220e920'
+        },
+        {
           id: 'etv-bharat',
-          number: '01',
           publication: 'ETV Bharat',
           headline:
             'How Hyderabad’s Shahista Fatima Is Encouraging People To Disconnect And Reconnect Through RESET',
@@ -422,7 +461,6 @@ export const shahistaContent = {
         },
         {
           id: 'deccan-chronicle',
-          number: '02',
           publication: 'Deccan Chronicle',
           headline: 'The Great Phone Escape',
           date: '12 September 2026',
@@ -435,7 +473,6 @@ export const shahistaContent = {
         },
         {
           id: 'siasat-daily',
-          number: '03',
           publication: 'Siasat Daily',
           headline: 'RESET Hyderabad: Meet-up that wants you to put your phone away',
           date: '18 August 2026',
@@ -474,6 +511,7 @@ export const shahistaContent = {
       { label: 'Home', href: '#top' },
       { label: 'Business & Strategy', href: '#business-strategy' },
       { label: 'The Journey', href: '#journey' },
+      { label: 'Events', href: '#events' },
       { label: 'Ventures', href: '#ventures-experiences' },
       { label: 'Impact', href: '#impact' },
       { label: 'Connect', href: '#connect' }

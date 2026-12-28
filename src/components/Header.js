@@ -49,6 +49,9 @@ export function renderHeader(content) {
               <a class="site-nav__link" href="#journey">Approach</a>
             </li>
             <li class="site-nav__item">
+              <a class="site-nav__link" href="#events">Events</a>
+            </li>
+            <li class="site-nav__item">
               ${renderThemeToggleButton()}
             </li>
             <li class="site-nav__item">
@@ -92,6 +95,12 @@ export function renderHeader(content) {
             </a>
           </li>
           <li class="mobile-nav-sheet__item">
+            <a class="mobile-nav-sheet__link" href="#events" data-mobile-nav-link>
+              <span>Events</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mobile-nav-sheet__item">
             <a class="mobile-nav-sheet__link" href="#connect" data-mobile-nav-link>
               <span>Let's Connect</span>
               <span aria-hidden="true">→</span>
@@ -107,6 +116,7 @@ export function renderHeader(content) {
       <div class="floating-pill-nav__links">
         <a class="floating-pill-nav__link" href="#business-strategy">Work</a>
         <a class="floating-pill-nav__link" href="#journey">Approach</a>
+        <a class="floating-pill-nav__link" href="#events">Events</a>
       </div>
       <div class="floating-pill-nav__actions">
         ${renderThemeToggleButton('theme-toggle--pill')}

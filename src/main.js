@@ -3,6 +3,8 @@ import { renderHeader } from './components/Header.js';
 import { renderHero } from './components/Hero.js';
 import { renderBusinessStrategy } from './components/BusinessStrategy.js';
 import { renderJourney } from './components/Journey.js';
+import { renderEvents } from './components/Events.js';
+import { initEventsLights } from './components/EventsLights.js';
 import { renderVentures } from './components/Ventures.js';
 import { renderImpactRecognition } from './components/ImpactRecognition.js';
 import { renderConnectSection, renderFooter } from './components/ConnectFooter.js';
@@ -581,6 +583,23 @@ function initJourneySection() {
   window.addEventListener('resize', updateJourneyFromScroll, { passive: true });
 }
 
+function initEventsSection() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14 }
+  );
+  document.querySelectorAll('[data-events-reveal]').forEach((el) => observer.observe(el));
+
+  initEventsLights();
+}
+
 function initVenturesSection() {
   const revealEls = document.querySelectorAll('[data-ventures-reveal], [data-venture-card]');
   if (revealEls.length > 0) {
@@ -980,6 +999,7 @@ function initApp() {
         ${renderHero(shahistaContent)}
         ${renderBusinessStrategy(shahistaContent)}
         ${renderJourney(shahistaContent)}
+        ${renderEvents(shahistaContent)}
         ${renderVentures(shahistaContent)}
         ${renderImpactRecognition(shahistaContent)}
         ${renderConnectSection(shahistaContent)}
@@ -997,6 +1017,7 @@ function initApp() {
   initScrollScrubCharacters();
   initBusinessStrategyWheel();
   initJourneySection();
+  initEventsSection();
   initVenturesSection();
   initImpactSection();
   initConnectSection();

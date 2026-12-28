@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/src/styles/hero.css">
   <link rel="stylesheet" href="/src/styles/business-strategy.css">
   <link rel="stylesheet" href="/src/styles/journey.css">
+  <link rel="stylesheet" href="/src/styles/events.css">
   <link rel="stylesheet" href="/src/styles/ventures.css">
   <link rel="stylesheet" href="/src/styles/impact.css">
   <link rel="stylesheet" href="/src/styles/connect.css">
@@ -73,6 +74,9 @@
             </li>
             <li class="site-nav__item">
               <a class="site-nav__link" href="#journey">Approach</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="#events">Events</a>
             </li>
             <li class="site-nav__item">
               <button type="button" class="theme-toggle" data-theme-toggle title="Toggle light and dark theme">
@@ -154,6 +158,12 @@
             </a>
           </li>
           <li class="mobile-nav-sheet__item">
+            <a class="mobile-nav-sheet__link" href="#events" data-mobile-nav-link>
+              <span>Events</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="mobile-nav-sheet__item">
             <a class="mobile-nav-sheet__link" href="#connect" data-mobile-nav-link>
               <span>Let's Connect</span>
               <span aria-hidden="true">→</span>
@@ -169,6 +179,7 @@
       <div class="floating-pill-nav__links">
         <a class="floating-pill-nav__link" href="#business-strategy">Work</a>
         <a class="floating-pill-nav__link" href="#journey">Approach</a>
+        <a class="floating-pill-nav__link" href="#events">Events</a>
       </div>
       <div class="floating-pill-nav__actions">
         <button type="button" class="theme-toggle theme-toggle--pill" data-theme-toggle
@@ -898,7 +909,65 @@
         </div>
       </section>
 
-      <!-- SECTION 04: VENTURES & INITIATIVES (SELECTED WORK BLUEPRINT) -->
+      <!-- SECTION 04: EVENT CONSULTING (800 LIGHTS) -->
+      <section id="events" tabindex="-1" class="events-section" aria-labelledby="events-main-heading">
+        <div class="events-intro" data-events-reveal>
+          <div class="events-intro__grid">
+            <div class="events-intro__label-col">
+              <span class="events-label">Event consulting, end to end</span>
+            </div>
+
+            <div class="events-intro__content-col">
+              <h2 id="events-main-heading" class="events-heading">
+                Made for everyone in the room. Felt by each one.
+              </h2>
+              <p class="events-supporting">
+                In 15 years and more than 800 events, I've learned how to build an event, and how not to. I take yours from first conversation to final guest, with quality leading every decision.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 800 dots, one per event, settle into a seated room as the four stages progress -->
+        <div class="events-track" id="events-track">
+          <div class="events-sticky">
+            <div class="events-room">
+              <canvas class="events-room__canvas" id="events-canvas" aria-hidden="true"></canvas>
+            </div>
+            <ol class="events-steps">
+              <li class="events-step" data-events-step="0">
+                <span class="events-step__rule" aria-hidden="true"><span class="events-step__rule-fill" data-events-fill="0"></span></span>
+                <h3 class="events-step__title">Consult</h3>
+                <p class="events-step__copy">We work out what the event is for, who it's for and what it needs.</p>
+              </li>
+              <li class="events-step" data-events-step="1">
+                <span class="events-step__rule" aria-hidden="true"><span class="events-step__rule-fill" data-events-fill="1"></span></span>
+                <h3 class="events-step__title">Conceptualise</h3>
+                <p class="events-step__copy">We shape the idea you've only imagined into something we can build.</p>
+              </li>
+              <li class="events-step" data-events-step="2">
+                <span class="events-step__rule" aria-hidden="true"><span class="events-step__rule-fill" data-events-fill="2"></span></span>
+                <h3 class="events-step__title">Curate</h3>
+                <p class="events-step__copy">We choose the people, spaces and details with each guest in mind.</p>
+              </li>
+              <li class="events-step" data-events-step="3">
+                <span class="events-step__rule" aria-hidden="true"><span class="events-step__rule-fill" data-events-fill="3"></span></span>
+                <h3 class="events-step__title">Execute</h3>
+                <p class="events-step__copy">We run it end to end, so every guest leaves feeling it was created for them.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="events-ending">
+          <a class="events-cta" href="#connect">
+            <span>Plan an event with me</span>
+            <span class="events-cta__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 05: VENTURES & INITIATIVES (SELECTED WORK BLUEPRINT) -->
       <section id="ventures-experiences" tabindex="-1" class="ventures-section" aria-labelledby="ventures-main-heading">
         <div id="ventures" class="section-slot" aria-hidden="true"></div>
 
@@ -1207,30 +1276,31 @@
         <div class="impact-stats" data-impact-stats>
           <div class="impact-stats__grid" role="list" aria-label="Key impact figures">
             <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 0;">
+              <p class="impact-stat__value" data-count-target="800" data-count-pad="0" data-count-suffix="+">800+</p>
+              <h3 class="impact-stat__label">EVENTS IN 15 YEARS</h3>
+              <p class="impact-stat__context">Part of more than 800 events in some capacity, from first idea to final
+                guest.</p>
+            </article>
+
+            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 1;">
               <p class="impact-stat__value" data-count-target="10" data-count-pad="0" data-count-suffix="+">10+</p>
               <h3 class="impact-stat__label">YEARS IN THE STARTUP ECOSYSTEM</h3>
               <p class="impact-stat__context">Over a decade of experience working within the startup ecosystem, building
                 strategy and growth.</p>
             </article>
 
-            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 1;">
+            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 2;">
               <p class="impact-stat__value" data-count-target="50" data-count-pad="0" data-count-suffix="+">50+</p>
               <h3 class="impact-stat__label">STARTUPS TRAINED</h3>
               <p class="impact-stat__context">Startups trained to pitch to venture capitalists across India and the
                 Middle East.</p>
             </article>
 
-            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 2;">
+            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 3;">
               <p class="impact-stat__value" data-count-target="2" data-count-pad="2" data-count-suffix="">02</p>
               <h3 class="impact-stat__label">FLAGSHIP PLATFORMS BUILT</h3>
               <p class="impact-stat__context">Founder of NAKAMAKAI and RESET — two platforms built around community,
                 culture, connection and experiences.</p>
-            </article>
-
-            <article class="impact-stat" role="listitem" data-impact-stat style="--stat-idx: 3;">
-              <p class="impact-stat__value" data-count-target="3" data-count-pad="2" data-count-suffix="">03</p>
-              <h3 class="impact-stat__label">MEDIA FEATURES · 2026</h3>
-              <p class="impact-stat__context">Featured in ETV Bharat, Deccan Chronicle and Siasat.</p>
             </article>
           </div>
         </div>
@@ -1244,17 +1314,39 @@
               </div>
 
               <div class="impact-press__title-col">
-                <h3 class="impact-press__title">Selected press &amp; media coverage · 2026</h3>
+                <h3 class="impact-press__title">Media coverage in national and local news for the work we do.</h3>
               </div>
             </div>
           </div>
 
           <div class="impact-press__grid">
-            <article id="press-etv-bharat" class="impact-press-card has-link" data-impact-press style="--press-idx: 0;">
+            <article id="press-andhra-jyothy" class="impact-press-card has-link" data-impact-press style="--press-idx: 0;">
               <header class="impact-press-card__meta">
                 <span class="impact-press-card__pub">
-                  <span class="impact-press-card__num">01</span>
-                  <span class="impact-press-card__sep" aria-hidden="true">·</span>
+                  <span class="impact-press-card__name">Andhra Jyothy</span>
+                </span>
+                <time class="impact-press-card__date">21 December 2026</time>
+              </header>
+
+              <figure class="impact-press-card__frame">
+                <img class="impact-press-card__img" src="/public/images/press/andhra-jyothy.jpg"
+                  data-replace-src="/public/images/press/andhra-jyothy.jpg"
+                  alt="Andhra Jyothy newspaper clipping in Telugu — Out of the smart cage, into offline, featuring Shahista Fatima and RESET"
+                  width="1581" height="1110" loading="lazy">
+              </figure>
+
+              <div class="impact-press-card__body">
+                <h4 class="impact-press-card__headline">
+                  <a class="impact-press-card__link" href="https://epaper.andhrajyothy.com/article/2112a220e920"
+                    target="_blank" rel="noopener noreferrer"><span lang="te">స్మార్ట్ బోనులోంచి.. ఆఫ్‌లైన్‌లోకి..</span><span class="impact-press-card__arrow" aria-hidden="true"> ↗</span></a>
+                </h4>
+                <p class="impact-press-card__translation">Out of the smart cage, into offline</p>
+              </div>
+            </article>
+
+            <article id="press-etv-bharat" class="impact-press-card has-link" data-impact-press style="--press-idx: 1;">
+              <header class="impact-press-card__meta">
+                <span class="impact-press-card__pub">
                   <span class="impact-press-card__name">ETV Bharat</span>
                 </span>
                 <time class="impact-press-card__date">7 November 2026</time>
@@ -1277,11 +1369,9 @@
               </div>
             </article>
 
-            <article id="press-deccan-chronicle" class="impact-press-card has-link" data-impact-press style="--press-idx: 1;">
+            <article id="press-deccan-chronicle" class="impact-press-card has-link" data-impact-press style="--press-idx: 2;">
               <header class="impact-press-card__meta">
                 <span class="impact-press-card__pub">
-                  <span class="impact-press-card__num">02</span>
-                  <span class="impact-press-card__sep" aria-hidden="true">·</span>
                   <span class="impact-press-card__name">Deccan Chronicle</span>
                 </span>
                 <time class="impact-press-card__date">12 September 2026</time>
@@ -1303,11 +1393,9 @@
               </div>
             </article>
 
-            <article id="press-siasat-daily" class="impact-press-card has-link" data-impact-press style="--press-idx: 2;">
+            <article id="press-siasat-daily" class="impact-press-card has-link" data-impact-press style="--press-idx: 3;">
               <header class="impact-press-card__meta">
                 <span class="impact-press-card__pub">
-                  <span class="impact-press-card__num">03</span>
-                  <span class="impact-press-card__sep" aria-hidden="true">·</span>
                   <span class="impact-press-card__name">Siasat Daily</span>
                 </span>
                 <time class="impact-press-card__date">18 August 2026</time>
@@ -1439,6 +1527,9 @@
             </li>
             <li class="site-footer__nav-item">
               <a class="site-footer__nav-link" href="#journey">The Journey</a>
+            </li>
+            <li class="site-footer__nav-item">
+              <a class="site-footer__nav-link" href="#events">Events</a>
             </li>
             <li class="site-footer__nav-item">
               <a class="site-footer__nav-link" href="#ventures-experiences">Ventures</a>

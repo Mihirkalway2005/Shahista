@@ -329,3 +329,20 @@
     block-size: 1.85rem;
   }
 }
+
+/* Small phones: monogram and two links so Let's Connect fits; Events stays in the menu sheet */
+@media (max-width: 479px) {
+  .floating-pill-nav__link[href="#events"] {
+    display: none;
+  }
+
+  .floating-pill-nav__brand {
+    font-size: 0;
+  }
+
+  .floating-pill-nav__brand::before {
+    content: 'Sf';
+    content: 'Sf' / '';
+    font-size: 1rem;
+  }
+}

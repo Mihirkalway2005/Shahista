@@ -1,0 +1,248 @@
+/* ---------------------------------------------------------
+   SECTION 04: EVENT CONSULTING (800 LIGHTS)
+   --------------------------------------------------------- */
+.events-section {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+.events-intro {
+  padding: clamp(5.5rem, 10vw, 9.5rem) var(--gutter-x) clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.events-intro__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 1.5rem;
+  align-items: start;
+}
+
+.events-intro__label-col {
+  grid-column: 1 / 4;
+  padding-top: 0.65rem;
+}
+
+.events-label {
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+.events-intro__content-col {
+  grid-column: 4 / 13;
+}
+
+.events-heading {
+  font-size: clamp(2.35rem, 4.75vw, 4.65rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  max-width: 20ch;
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.events-supporting {
+  font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
+  line-height: 1.52;
+  letter-spacing: -0.018em;
+  color: var(--text-secondary);
+  max-width: 50ch;
+}
+
+/* Room + stages. Static by default; .is-live (set by script) pins it to scroll. */
+.events-sticky {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vh, 2.5rem);
+  padding: 1rem var(--gutter-x);
+}
+
+.events-room {
+  position: relative;
+  height: clamp(18rem, 60vh, 40rem);
+}
+
+.events-room__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--text-primary);
+}
+
+.events-track.is-live {
+  height: 300vh;
+}
+
+.events-track.is-live .events-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  padding-block: clamp(4.75rem, 9vh, 6.25rem) clamp(1.5rem, 4vh, 3rem);
+}
+
+.events-track.is-live .events-room {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.events-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+}
+
+.events-step__rule {
+  display: block;
+  height: 1px;
+  margin-bottom: 1.25rem;
+  background: var(--border-hairline);
+}
+
+.events-step__rule-fill {
+  display: block;
+  height: 100%;
+  background: var(--text-primary);
+  transform-origin: left;
+}
+
+.events-step__title {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  color: var(--text-primary);
+}
+
+.events-step__copy {
+  max-width: 34ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  color: var(--text-secondary);
+}
+
+.events-track.is-live .events-step__title,
+.events-track.is-live .events-step__copy {
+  transition: color 420ms var(--ease-out-expo);
+}
+
+.events-track.is-live .events-step:not(.is-active) .events-step__title,
+.events-track.is-live .events-step:not(.is-active) .events-step__copy {
+  color: var(--text-subtle);
+}
+
+.events-track.is-live .events-step.is-active .events-step__copy {
+  color: var(--text-strong);
+}
+
+.events-ending {
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter-x) clamp(5.5rem, 10vw, 9.5rem);
+}
+
+.events-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--pill-cta-bg);
+  background: var(--pill-cta-bg);
+  color: var(--pill-cta-text);
+  font-size: 1rem;
+  letter-spacing: -0.012em;
+  transition: background-color 260ms var(--ease-out-expo);
+}
+
+.events-cta:hover {
+  background: var(--pill-cta-hover);
+}
+
+.events-cta__arrow {
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .events-cta:hover .events-cta__arrow {
+    transform: translateX(3px);
+  }
+
+  .events-intro .events-label,
+  .events-intro .events-heading,
+  .events-intro .events-supporting {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 720ms var(--ease-out-expo),
+                transform 720ms var(--ease-out-expo);
+  }
+
+  .events-intro.is-visible .events-label,
+  .events-intro.is-visible .events-heading,
+  .events-intro.is-visible .events-supporting {
+    opacity: 1;
+    transform: none;
+  }
+
+  .events-intro.is-visible .events-heading {
+    transition-delay: 100ms;
+  }
+
+  .events-intro.is-visible .events-supporting {
+    transition-delay: 210ms;
+  }
+}
+
+@media (max-width: 1023px) {
+  .events-intro__label-col,
+  .events-intro__content-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .events-steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+  }
+
+  /* Pinned on phones: four progress rules, one stage of copy at a time */
+  .events-track.is-live .events-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 0.5rem;
+  }
+
+  .events-track.is-live .events-step {
+    display: contents;
+  }
+
+  .events-track.is-live .events-step__rule {
+    grid-row: 1;
+  }
+
+  .events-track.is-live .events-step__title,
+  .events-track.is-live .events-step__copy {
+    grid-column: 1 / -1;
+    transition: opacity 320ms var(--ease-out-expo);
+  }
+
+  .events-track.is-live .events-step__title {
+    grid-row: 2;
+  }
+
+  .events-track.is-live .events-step__copy {
+    grid-row: 3;
+    min-height: 4.5em;
+  }
+
+  .events-track.is-live .events-step:not(.is-active) .events-step__title,
+  .events-track.is-live .events-step:not(.is-active) .events-step__copy {
+    opacity: 0;
+  }
+}

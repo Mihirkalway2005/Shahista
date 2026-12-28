@@ -552,7 +552,7 @@
   }
 
   .venture-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-block: 2.5rem;
     row-gap: 1.75rem;
   }
